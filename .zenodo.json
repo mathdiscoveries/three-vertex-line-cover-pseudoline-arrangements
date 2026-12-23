@@ -1,0 +1,95 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Exact Maximum Three-Vertex Line Cover in Pseudoline Arrangements with Bounded Vertices per Line (Lean 4)",
+  "description": "Take at least three pseudolines in the real projective plane, not all through one point, any two meeting in exactly one point and crossing there. A vertex is a point on at least two of them. Let K ≥ 2 be an integer and suppose that every pseudoline contains at most K vertices. We determine the largest number of pseudolines through at least one of three distinct vertices, over all such arrangements and all choices of the vertices. It is 3 for K = 2, 2K + 1 for even K ≥ 4, and 2K for odd K. Pseudolines are arbitrary topological curves. The maximum is the same when all pseudolines are straight lines. When the pseudolines do not all pass through one point, every one of them contains at least two vertices. Lean proves 3 of 3 compared statements. None of them assumes a published theorem. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "pseudoline arrangements",
+    "weak Dirac conjecture",
+    "extremal combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/three-vertex-line-cover-pseudoline-arrangements",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://hexagonmath.org/abs/2612.00175",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1202.3110",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2204.06101",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.21415",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1701.06266",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1802.08015",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.02046",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00373-011-1023-4",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2410.05513",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://www.sciencedirect.com/science/article/pii/0012365X80900965",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.csun.edu/~ctoth/Handbook/chap5.pdf",
+      "relation": "references",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1910.05388",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00454-023-00487-z",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}

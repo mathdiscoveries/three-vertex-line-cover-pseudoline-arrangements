@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "sources_sha256": "953aac784105952b509f3c52573e0908e858493a2a53fad7cdd8828ac8723b5c",
+  "scope": {
+    "axiom_reports": 257,
+    "specification_definitions": 16,
+    "compared_theorems": 3,
+    "supporting": 254,
+    "note": "Verify.lean has 257 distinct standalone axiom queries, comprising the 3 compared theorems and 254 other declarations including definitions, proof helpers and tests. The 16 definition comparisons are a separate, overlapping receipt count. The packet lists 14 domain definitions. The arrangement constructor, its curve projection and private helpers such as Grid’s transversal lack standalone queries."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "Let f(K) be the largest number of lines through at least one of three distinct vertices when every\n   line has at most K vertices. Then f(K) = 2K+1 for even K >= 4, f(K) = 2K for odd K >= 3, and\n   f(2) = 3.",
+      "lean_theorem": "PseudolineNOver3LowerBou.three_center_max",
+      "lean_statement_sha256": "7f13d3ada4f3885064211f137297bfe671d29bfaf98c077210ece0f1f72a90ca",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_three_center_max",
+      "justification": "IsGreatest gives both attainment and an upper bound for every admissible arrangement and three-element vertex set. The cap covers every member. The K = 2 branch precedes the even branch, yielding precisely 3, 2K + 1 for even K ≥ 4, and 2K for odd K ≥ 3."
+    },
+    {
+      "claim_id": "C2",
+      "is_main": false,
+      "informal_statement": "We realize all matching lower bounds by straight-line arrangements in $\\mathbb{RP}^2$",
+      "lean_theorem": "PseudolineNOver3LowerBou.three_center_max_straight",
+      "lean_statement_sha256": "c185509be1bef283c53ef45fe451e3124a34c344b61e7410a7bf937896295b36",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_three_center_max_straight",
+      "justification": "Each member must be the projectivization of a real plane through the origin of dimension two. The greatest element is unchanged. Its membership proof supplies a straight arrangement at every K ≥ 2, and the same general upper bound applies."
+    },
+    {
+      "claim_id": "C3",
+      "is_main": false,
+      "informal_statement": "If the pseudolines of an arrangement do not all pass through one point, every one of them contains at least two vertices.",
+      "lean_theorem": "PseudolineNOver3LowerBou.two_le_vertsOn",
+      "lean_statement_sha256": "c8833463e877d5d2c5d859cbe278fe6b30b95b9e467f98e8c6ab7f9af878c4fa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_two_le_vertsOn",
+      "justification": "The source explicitly identifies the stronger pointwise formulation. Each member has two distinct vertices under the nonpencil hypothesis, which itself implies at least three members. Thus a cap of one on every line is impossible."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "PseudolineNOver3LowerBou.PseudolineArrangement.vertsOn",
+      "kind": "junk_value_api",
+      "justification": "Count.lean proves PseudolineArrangement.finite_vertexSet by covering the vertices with finitely many pair intersections, each containing at most one point for distinct indices and omitted on the diagonal. Intersecting with A.curve i preserves finiteness, so Set.ncard counts distinct points."
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.three_center_max",
+      "kind": "junk_value_api",
+      "justification": "A.linesMeeting S is a set of indices in the finite type Fin n. Set.ncard therefore counts each incident member once for every witness n, even if several selected vertices lie on that member."
+    },
+    {
+      "declaration": "PseudolineNOver3LowerBou.three_center_max_straight",
+      "kind": "junk_value_api",
+      "justification": "The straightness condition only restricts the curves. A.linesMeeting S remains a subset of Fin n, hence finite for each admissible n. Set.ncard cannot take its infinite-set fallback value here."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

@@ -1,0 +1,51 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "e844098476fb85d9fa0a4da2cbec1992ae013d928200164325922e73b7d5b7e0",
+    "lake-manifest.json": "a174b96df2526758bfd70f6a4d61538779555e563ae0ee050b62679ae80b3892",
+    "lakefile.toml": "ec477092dfc75b0cdc292bb7e60a7dbe26f2629563af1df850fa9a5a429bb57a",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "37fb2f311caa2430eec3eb6fb679f6559174013cdf6df7b719e5d2b961f9580b",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "PseudolineNOver3LowerBou.PseudolineArrangement.vertsOn",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PseudolineNOver3LowerBou.three_center_max",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "PseudolineNOver3LowerBou.three_center_max_straight",
+        "details": [
+          "Set.ncard"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "PseudolineNOver3LowerBou.three_center_max": "∃ (K : ℕ) (_ : 2 ≤ K), True",
+      "PseudolineNOver3LowerBou.three_center_max_straight": "∃ (K : ℕ) (_ : 2 ≤ K), True",
+      "PseudolineNOver3LowerBou.two_le_vertsOn": "∃ (n : ℕ) (A : PseudolineNOver3LowerBou.PseudolineArrangement n) (_ : ¬A.IsPencil) (i : Fin n), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "PseudolineNOver3LowerBou.three_center_max": "7f13d3ada4f3885064211f137297bfe671d29bfaf98c077210ece0f1f72a90ca",
+      "PseudolineNOver3LowerBou.three_center_max_straight": "c185509be1bef283c53ef45fe451e3124a34c344b61e7410a7bf937896295b36",
+      "PseudolineNOver3LowerBou.two_le_vertsOn": "c8833463e877d5d2c5d859cbe278fe6b30b95b9e467f98e8c6ab7f9af878c4fa"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "PseudolineNOver3LowerBou"
+}

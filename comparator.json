@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PseudolineNOver3LowerBou.three_center_max",
+    "PseudolineNOver3LowerBou.three_center_max_straight",
+    "PseudolineNOver3LowerBou.two_le_vertsOn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

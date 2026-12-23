@@ -1,0 +1,208 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact Maximum Three-Vertex Line Cover in Pseudoline Arrangements with Bounded Vertices per Line"
+  description: "Take at least three pseudolines in the real projective plane, not all through one point, any two meeting in exactly one point and crossing there. A vertex is a point on at least two of them. Let K ≥ 2 be an integer and suppose that every pseudoline contains at most K vertices. We determine the largest number of pseudolines through at least one of three distinct vertices, over all such arrangements and all choices of the vertices. It is 3 for K = 2, 2K + 1 for even K ≥ 4, and 2K for odd K. Pseudolines are arbitrary topological curves. The maximum is the same when all pseudolines are straight lines. When the pseudolines do not all pass through one point, every one of them contains at least two vertices. Lean proves 3 of 3 compared statements. None of them assumes a published theorem. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/three-vertex-line-cover-pseudoline-arrangements"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.MG", "cs.CG"]
+  msc2020: ["52C30", "52C10", "05B35"]
+
+sources:
+  - title: "Exact Maximum Three-Vertex Line Cover in Pseudoline Arrangements with Bounded Vertices per Line"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/three-vertex-line-cover-pseudoline-arrangements"
+    type: paper
+    location: "https://mathdiscoveries.org/results/three-vertex-line-cover-pseudoline-arrangements"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion archive page. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Real Point Sets with Few Lines Through Every Point: All n >= 8 and Twelve Modulo-60 Families"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://hexagonmath.org/abs/2612.00175"
+    type: paper
+    location: "hexagon:2612.00175 (2026), Section 3.1"
+    relationship: background
+    author_endorsement: participated
+    note: "The square grid of 4u + 5 straight lines with at most 2u + 2 vertices on each. It gives the lower bound 2K + 1 for even K ≥ 4."
+  - title: "A Pseudoline Counterexample to the Strong Dirac Conjecture"
+    authors:
+      - "Ben D. Lund"
+      - "George B. Purdy"
+      - "Justin W. Smith"
+    id: "https://arxiv.org/abs/1202.3110"
+    type: paper
+    location: "Electronic Journal of Combinatorics (2014), Theorem 3"
+    relationship: background
+    author_endorsement: n/a
+    note: "Arrangements of 18j + 7 pseudolines with at most 8j + 2 vertices on each."
+  - title: "The Dirac–Goodman–Pollack Conjecture"
+    authors:
+      - "Adrian Dumitrescu"
+    id: "https://arxiv.org/abs/2204.06101"
+    type: paper
+    location: "Discrete & Computational Geometry 72 (2024), 728–742, doi:10.1007/s00454-023-00487-z, Theorems 8–10"
+    relationship: background
+    author_endorsement: n/a
+    note: "A pseudoline with at least cn vertices, where one may take c = 1/845 for large n. This bounds the number of all pseudolines and not only of those through three vertices."
+  - title: "Ordinary lines, point degrees, and matroid density"
+    authors:
+      - "Matthew E. Kroeker"
+      - "Ben Lund"
+    id: "https://arxiv.org/abs/2610.21415"
+    type: paper
+    location: "Theorem 1.3"
+    relationship: background
+    author_endorsement: n/a
+    note: "A point on many spanned lines, over the complex numbers. In the plane its dual gives at most 3(K − 1) straight lines, hence the bounds 3, 6 and 9 for K = 2, 3, 4. It does not cover pseudolines."
+  - title: "A Note on Weak Dirac Conjecture"
+    authors:
+      - "Zeye Han"
+    id: "https://arxiv.org/abs/1701.06266"
+    type: paper
+    location: "Electronic Journal of Combinatorics (2017), Theorem 9"
+    relationship: background
+    author_endorsement: n/a
+    note: "A point on at least ⌈n/3⌉ + 1 of the spanned lines. The dual statement gives at most 3(K − 1) straight lines. It does not cover pseudolines."
+  - title: "Spanned lines and Langer's inequality"
+    authors:
+      - "Frank de Zeeuw"
+    id: "https://arxiv.org/abs/1802.08015"
+    type: paper
+    location: "Corollary 1.2 and Construction 1.3"
+    relationship: background
+    author_endorsement: n/a
+    note: "A point on at least (n + 3)/3 spanned lines, over the complex numbers, and a complex configuration on three lines with equality. Its dual has 3K − 3 complex lines, more than 2K + 1 for K > 4."
+  - title: "On Guarding Line Arrangements"
+    authors:
+      - "Valentin Brimkov"
+    id: "https://arxiv.org/abs/2611.02046"
+    type: paper
+    location: "Theorem 2"
+    relationship: background
+    author_endorsement: n/a
+    note: "A line with at least ⌈n/3⌉ + 1 vertices, for straight lines. The triangle and the triangle with its medians are the examples for K = 2 and K = 3."
+  - title: "On Dirac and Motzkin Problem in Discrete Geometry"
+    authors:
+      - "Jan Florek"
+    id: "https://arxiv.org/abs/2501.18406"
+    type: paper
+    location: "Graphs and Combinatorics 41 (2025), 54, Theorem 1"
+    relationship: background
+    author_endorsement: n/a
+    note: "For noncollinear real points on three concurrent lines the maximum point degree is at least half their number, rounded up. The dual gives the bound 2K for straight lines with collinear centers."
+  - title: "Arrangements of n points whose incident-line-numbers are at most n/2"
+    authors:
+      - "J. Akiyama"
+      - "H. Ito"
+      - "M. Kobayashi"
+      - "G. Nakamura"
+    id: "https://doi.org/10.1007/s00373-011-1023-4"
+    type: paper
+    location: "Graphs and Combinatorics 27 (2011)"
+    relationship: background
+    author_endorsement: n/a
+    note: "Sets of n points with every point on at most n/2 of the spanned lines. Only the abstract was read. A version from JCCGG 2009 is at https://www.jaist.ac.jp/~uehara/JCCGG09/submissions/jccgg2009_submission_56.pdf."
+  - title: "Characterizing real-representable matroids with large average hyperplane-size"
+    authors:
+      - "Rutger Campbell"
+      - "Matthew E. Kroeker"
+      - "Ben Lund"
+    id: "https://arxiv.org/abs/2410.05513"
+    type: paper
+    location: "Main theorem"
+    relationship: background
+    author_endorsement: n/a
+    note: "The average size of a hyperplane of a real-representable matroid."
+  - title: "Proof of a conjecture of Burr, Grünbaum, and Sloane"
+    authors:
+      - "Jacob E. Goodman"
+    id: "https://www.sciencedirect.com/science/article/pii/0012365X80900965"
+    type: paper
+    location: "Discrete Mathematics 32 (1980), 27–35"
+    relationship: background
+    author_endorsement: n/a
+    note: "Duality for arrangements of pseudolines. Only the abstract was read."
+  - title: "Pseudoline arrangements"
+    authors:
+      - "Stefan Felsner"
+      - "Jacob E. Goodman"
+    id: "https://www.csun.edu/~ctoth/Handbook/chap5.pdf"
+    type: paper
+    location: "Handbook of Discrete and Computational Geometry, Chapter 5, Theorems 5.1.4 and 5.1.5"
+    relationship: background
+    author_endorsement: n/a
+    note: "A survey. Every arrangement of pseudolines is isomorphic to a wiring diagram, a fact this package does not use."
+  - title: "A Proof of Levi's Extension Lemma"
+    authors:
+      - "Marcus Schaefer"
+    id: "https://arxiv.org/abs/1910.05388"
+    type: paper
+    location: "Theorem 1.1"
+    relationship: background
+    author_endorsement: n/a
+    note: "An arrangement of pseudolines can be extended through two points that are not on one pseudoline. This package does not use it."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "PseudolineNOver3LowerBou"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "PseudolineNOver3LowerBou/Verify.lean"
+  sanity_file: "PseudolineNOver3LowerBou/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 3
+  exact_claims: 3
+  total_claims: 3
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 3 compared statements. None of them assumes a published theorem."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of the compared statements."
+      prompting_notes: "The model wrote the statements, the proofs and the tests from the written claim and proof."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "An arrangement is a family of distinct curves labelled by Fin n instead of a set. The two conditions \"at least three pseudolines\" and \"not all through one point\" are written in the theorems and not in the definition of an arrangement. The Lean proof of the upper bound works with side functions and continuous logarithms instead of the Jordan curve theorem, and it derives the parity of K directly from nine equations. The extremal straight arrangements have integer coordinates. No compared statement is weaker than the written claim."
+
+review:
+  status: unchecked
+  reviewers: []
+
+alignment:
+  namespace: "PseudolineNOver3LowerBou"
+  theorems:
+    - name: "three_center_max"
+      informal: "Let K ≥ 2 be an integer. Over all arrangements of at least three pseudolines, not all through one point, with at most K vertices on every pseudoline, and all choices of three distinct vertices, the largest number of pseudolines through at least one of the three vertices is 3 for K = 2, 2K + 1 for even K ≥ 4, and 2K for odd K."
+    - name: "three_center_max_straight"
+      informal: "The same maximum, with the same conditions and the same value, over arrangements in which every pseudoline is a straight projective line."
+    - name: "two_le_vertsOn"
+      informal: "If the pseudolines of an arrangement do not all pass through one point, every one of them contains at least two vertices."
