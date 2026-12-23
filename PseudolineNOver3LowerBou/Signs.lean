@@ -15,11 +15,18 @@ import Mathlib.Tactic.Ring
 /-!
 # Signs of the members through three centres
 
-`P`, `Q` and `R` are points of the sphere. The members through `P` alone, through `Q` alone and
-through `R` alone form three classes. The sign of a member is the product of its side function at
-the two other centres. Three concurrent members, one of each class, have signs with product `-1`
-(`sign_mul_of_concurrent`). The members of a class carry a ranking that agrees, up to a sign, with
-the order in which any member of another class meets them (`concurrent_of_rank`).
+Fix an arrangement of at least two members that do not all pass through one point, and points `P`,
+`Q` and `R` of the sphere, the centres. The members through `P` alone, through `Q` alone and through
+`R` alone form three classes. The sign of a member is the product of its side function at the two
+other centres. Three concurrent members, one of each class, have signs with product `-1`
+(`sign_mul_of_concurrent`).
+
+Suppose that all three classes are nonempty. Take a frame in which every member of a class starts at
+its centre (`Centred`), and the factors of `exists_split`. A member of one class meets two members
+of another class in an order that `order_next` and `order_prev` express by the signs and the
+factors. `order_prev` needs the two members to have the same sign. `concurrent_of_rank` is the
+resulting implication for rankings of the classes, and `exists_ranks` in `Count.lean` gives three
+rankings that satisfy it.
 -/
 
 public section
@@ -119,7 +126,8 @@ theorem e_spec {l m : Fin n} (hlm : l ≠ m) (hm : toRP2 (X l) ∉ A.curve m)
     · rw [h', S.neg]
       ring
 
-/-- Two members through a point off `l` are met by `l` at different parameters. -/
+/-- Two distinct members through a point off `l`, neither through the starting point `X l`, are met
+by `l` at different parameters. -/
 theorem h_ne {l m m' : Fin n} {z : S2} (hmm : m ≠ m') (hz : toRP2 z ∈ A.curve m)
     (hz' : toRP2 z ∈ A.curve m') (hzl : toRP2 z ∉ A.curve l) (hm : toRP2 (X l) ∉ A.curve m)
     (hm' : toRP2 (X l) ∉ A.curve m') : F.h l m ≠ F.h l m' := by
@@ -388,8 +396,9 @@ theorem exists_split {b₀ c₀ : Fin n} (hb₀ : Only A Q R P b₀)
           S.sg P Q c₀ * F.e b₀ c₀ * F.e c₀ a * F.e b₀ c) := by ring
       _ = _ := by rw [σb]; ring
 
-/-- Two members `a`, `a'` of the first class are met by a member of the second class and by a member
-of the third class in orders that are related by the signs. -/
+/-- The order in which a member `b` of the second class meets two members `a`, `a'` of the first
+class, in terms of the signs. `order_prev` gives the order for a member of the third class when `a`
+and `a'` have the same sign. -/
 theorem order_next {u v : Fin n → ℝ}
     (huv : ∀ a b, Only A P Q R a → Only A Q R P b → F.e a b = -(S.sg R P b * u a * v b))
     {a a' b : Fin n} (ha : Only A P Q R a) (ha' : Only A P Q R a') (haa : a ≠ a')

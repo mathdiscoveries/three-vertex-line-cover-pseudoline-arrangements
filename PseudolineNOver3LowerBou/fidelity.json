@@ -1,16 +1,18 @@
 {
   "schema_version": 2,
+  "target": "PseudolineNOver3LowerBou",
   "discipline": "pure-math",
-  "sources_sha256": "953aac784105952b509f3c52573e0908e858493a2a53fad7cdd8828ac8723b5c",
+  "sources_sha256": "ab3adbf159f81af5e9dfca48bd9584673143c5c0a536d409b9fa0cc89e5a9d29",
   "scope": {
     "axiom_reports": 257,
     "specification_definitions": 16,
     "compared_theorems": 3,
     "supporting": 254,
-    "note": "Verify.lean has 257 distinct standalone axiom queries, comprising the 3 compared theorems and 254 other declarations including definitions, proof helpers and tests. The 16 definition comparisons are a separate, overlapping receipt count. The packet lists 14 domain definitions. The arrangement constructor, its curve projection and private helpers such as Grid’s transversal lack standalone queries."
+    "note": "Verify.lean selects 257 declarations for standalone #print axioms queries. The 254 besides the 3 compared theorems include 14 packet definitions and 240 other supporting declarations. The 16 specification definition comparisons are a separate comparator count. Projections such as Frame.h and private helpers such as transversal have no separate query."
   },
   "claims": [
     {
+      "id": "C1",
       "claim_id": "C1",
       "is_main": true,
       "informal_statement": "Let f(K) be the largest number of lines through at least one of three distinct vertices when every\n   line has at most K vertices. Then f(K) = 2K+1 for even K >= 4, f(K) = 2K for odd K >= 3, and\n   f(2) = 3.",
@@ -20,9 +22,10 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_three_center_max",
-      "justification": "IsGreatest gives both attainment and an upper bound for every admissible arrangement and three-element vertex set. The cap covers every member. The K = 2 branch precedes the even branch, yielding precisely 3, 2K + 1 for even K ≥ 4, and 2K for odd K ≥ 3."
+      "justification": "IsGreatest gives attainment and the universal bound over arbitrary finite nonpencils with every line capped and any three distinct vertices. Testing K = 2 first gives the exceptional value 3 before the even and odd cases."
     },
     {
+      "id": "C2",
       "claim_id": "C2",
       "is_main": false,
       "informal_statement": "We realize all matching lower bounds by straight-line arrangements in $\\mathbb{RP}^2$",
@@ -32,9 +35,10 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_three_center_max_straight",
-      "justification": "Each member must be the projectivization of a real plane through the origin of dimension two. The greatest element is unchanged. Its membership proof supplies a straight arrangement at every K ≥ 2, and the same general upper bound applies."
+      "justification": "The membership part gives an attaining arrangement for every K ≥ 2 with each curve exactly the projectivization of a real plane of dimension two. The universal bound agrees with C1."
     },
     {
+      "id": "C3",
       "claim_id": "C3",
       "is_main": false,
       "informal_statement": "If the pseudolines of an arrangement do not all pass through one point, every one of them contains at least two vertices.",
@@ -44,24 +48,24 @@
       "counts_as_lean": true,
       "witness_coverage": "required",
       "nonvacuous_witness": "PseudolineNOver3LowerBou.witness_two_le_vertsOn",
-      "justification": "The source explicitly identifies the stronger pointwise formulation. Each member has two distinct vertices under the nonpencil hypothesis, which itself implies at least three members. Thus a cap of one on every line is impossible."
+      "justification": "Every member of a nonpencil has at least two distinct vertices by two_le_vertsOn_aux. This entails the quoted impossibility, since three_le_of_not_isPencil gives at least three members."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "PseudolineNOver3LowerBou.PseudolineArrangement.vertsOn",
       "kind": "junk_value_api",
-      "justification": "Count.lean proves PseudolineArrangement.finite_vertexSet by covering the vertices with finitely many pair intersections, each containing at most one point for distinct indices and omitted on the diagonal. Intersecting with A.curve i preserves finiteness, so Set.ncard counts distinct points."
+      "justification": "Count.lean proves PseudolineArrangement.finite_vertexSet by a finite union of subsingletons from pairwise unique intersections. The intersection with any curve is finite, as used in card_le_vertsOn, so Set.ncard counts actual distinct points."
     },
     {
       "declaration": "PseudolineNOver3LowerBou.three_center_max",
       "kind": "junk_value_api",
-      "justification": "A.linesMeeting S is a set of indices in the finite type Fin n. Set.ncard therefore counts each incident member once for every witness n, even if several selected vertices lie on that member."
+      "justification": "A.linesMeeting S is a subset of Fin n and hence finite. The card_meeting proof identifies it with a finite filter and applies Set.ncard_coe_finset. Repeated incidences select the same index."
     },
     {
       "declaration": "PseudolineNOver3LowerBou.three_center_max_straight",
       "kind": "junk_value_api",
-      "justification": "The straightness condition only restricts the curves. A.linesMeeting S remains a subset of Fin n, hence finite for each admissible n. Set.ncard cannot take its infinite-set fallback value here."
+      "justification": "Straightness leaves A.linesMeeting S a finite subset of Fin n. Set.ncard cannot take its infinite-set default. In exists_grid the selected set is proved to be universal and its cardinality is computed as n."
     }
   ],
   "verdict": "PASS",

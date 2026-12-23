@@ -350,7 +350,9 @@ theorem no_closed_lift {L L' : Set RP2} {Γ Δ : ℝ → S2} (hΓ : IsLift L Γ)
     obtain ⟨h1, h2⟩ := hτ' _ hz.1.2 (on2 z hz h)
     exact ⟨by simp only [h1]; exact F.right_inv (tz z), h2.trans_le hb⟩
 
-/-- A closed curve crossed once by another closed curve does not lift to a closed curve. -/
+/-- If two simple closed curves `L` and `L'` meet in one point only and cross there, one turn along
+`L` takes its lift to the opposite point of the sphere. So the lift closes after two turns, not
+after one. -/
 theorem IsLift.antiperiodic {L L' : Set RP2} {Γ Δ : ℝ → S2} (hΓ : IsLift L Γ) (hΔ : IsLift L' Δ)
     {p : RP2} (hp : L ∩ L' = {p}) (hx : CrossAt L L' p) : Function.Antiperiodic Γ 1 := by
   refine hΓ.periodic_or_antiperiodic.resolve_left fun pΓ => ?_

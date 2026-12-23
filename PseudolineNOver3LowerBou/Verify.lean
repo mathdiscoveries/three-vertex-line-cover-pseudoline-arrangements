@@ -7,8 +7,8 @@ module
 
 public import PseudolineNOver3LowerBou
 
-/-! The axioms of the compared theorems, then of every other public theorem and definition of the
-library and of its tests. -/
+/-! The axioms of 257 selected declarations of the library and of its tests: the three compared
+theorems first, then 254 others. -/
 
 #print axioms PseudolineNOver3LowerBou.three_center_max
 #print axioms PseudolineNOver3LowerBou.three_center_max_straight

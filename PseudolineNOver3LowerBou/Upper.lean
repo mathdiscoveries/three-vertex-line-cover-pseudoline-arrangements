@@ -15,8 +15,9 @@ import Mathlib.Tactic.LinearCombination
 /-!
 # The upper bound
 
-At most `2 * K + 1` members pass through three given vertices, at most `2 * K` when `K` is odd, and
-at most three when `K = 2`.
+In an arrangement that is not a pencil and has at most `K` vertices on every member, at most
+`2 * K + 1` members pass through at least one of three given distinct vertices, at most `2 * K` when
+`K` is odd, and at most three when `K = 2`.
 -/
 
 public section
@@ -327,7 +328,8 @@ theorem card_meeting_le (hn : 2 ≤ n) (hA : ¬ A.IsPencil) {K : ℕ} (hK : ∀ 
   rw [e1, e2, e3]
   exact k
 
-/-- With at most two vertices on every member there are at most three members. -/
+/-- With at most two vertices on every member, an arrangement that is not a pencil has at most three
+members. -/
 theorem le_three (hA : ¬ A.IsPencil) (hK : ∀ i, A.vertsOn i ≤ 2) : n ≤ 3 := by
   classical
   by_contra hn

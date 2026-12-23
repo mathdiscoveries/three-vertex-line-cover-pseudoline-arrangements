@@ -1,6 +1,10 @@
 # Proof of the Exact Formula for $f(K)$
 
-> This package omits the external script described here.
+The arrangements are those of `sources/target.md`: finite sets of at least three distinct pseudolines
+in $\mathbb{RP}^2$, called lines, with no point on all of them, such that every two of them meet in
+exactly one point and cross there. A vertex is a point on at least two lines. Vertices on a line are
+counted without multiplicity, and a line through two or three of the chosen vertices is counted once.
+Here $K \ge 2$ is an integer.
 
 **Theorem.** *Let $f(K)$ be the largest number of lines through at least one of three distinct vertices when every line has at most $K$ vertices. Then $f(K) = 2K+1$ for even $K \ge 4$, $f(K) = 2K$ for odd $K \ge 3$, and $f(2) = 3$.*
 
@@ -318,16 +322,3 @@ All $2K$ lines are distinct and covered by $\{O, P_\infty, Q_\infty\}$ (each of 
 Thus every line has at most $K$ vertices, proving $f(K) \ge 2K$ for every $K \ge 3$ (and in particular for every odd $K \ge 3$).
 
 Combining Sections 1–6 establishes $f(K) = 2K + 1$ for even $K \ge 4$, $f(K) = 2K$ for odd $K \ge 3$, and $f(2) = 3$. $\square$
-
----
-
-## 7. Independent Computational Verification Summary
-
-The standalone the external script performs the following exact checks (total runtime $\approx 12$s):
-1. **Exact rational projective verification ($K = 2, \dots, 20$):** Using exact integer homogeneous coordinates in $\mathbb{P}^2(\mathbb{Q})$ (both integer $u_i = i$ and non-uniform rational parameters $u_i$), verifies vertex counts on every line, non-triviality, and three-centre coverage for the $K = 2$ triangle, the $2K$ construction for all $K \in \{3, \dots, 20\}$, and the $2K + 1$ construction for all even $K \in \{4, 6, \dots, 20\}$.
-2. **Direct allowable-sequence (wiring-diagram) exhaustive search (zero Levi extension):** Confirms $(K=2, N=3)$ SAT, $(K=2, N=4)$ UNSAT, $(K=3, N=6)$ SAT, and $(K=3, N=7)$ UNSAT directly over allowable sequences.
-3. **Exhaustive Levi/Delannoy-path Z3 search over all wiring diagrams covered by three vertices:** By Levi's extension lemma, cutting $\mathbb{RP}^2$ along a pseudoline $\ell^*$ through $P$ and $Q$ reduces every arrangement covered by $P, Q, R$ either to a $1$-quadrant ($R \in \ell^*$) or $4$-quadrant ($R \notin \ell^*$) system of non-crossing monotone Delannoy paths on the $(A, B)$-grid (including when $e_{QR} = 0$ or $e_{RP} = 0$, by Jordan-curve parity). Unpruned Z3 solving confirms:
-   - $(K=3, N=7)$, $(K=4, N=10)$, and $(K=5, N=11)$: **0 solutions** (collinear and non-collinear);
-   - $(K=7, N=15)$ with the balance condition imposed ($j = 3$, equal sign classes): **0 solutions** (completes in $< 0.1$s, no timeout);
-   - Exhaustive equality enumeration for $(K=4, N=9)$ (unique triple-point pattern with $p = q = r = 1$) and $(K=6, N=13)$ (unique triple-point pattern with $(p, q, r) = (1, 2, 2)$), plus balanced $(K=8, N=17)$ (two patterns with $(p, q, r) \in \{(1, 3, 3), (2, 2, 3)\}$): every solution satisfies $j = 3$, equal sign classes, $K = p + q + r + 1$, all six pair equalities in all four restrictions, and constant $x_m$.
-4. **Explicit wiring-diagram realization:** Sweeps the $K = 4$ ($N = 9$, $13$ vertices) and $K = 6$ ($N = 13$, $29$ vertices) constructions in $\mathbb{P}^2(\mathbb{Q})$ to verify their explicit allowable sequences.

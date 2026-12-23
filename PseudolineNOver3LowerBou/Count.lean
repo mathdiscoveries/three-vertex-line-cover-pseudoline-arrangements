@@ -17,7 +17,8 @@ import Mathlib.Tactic.Ring
 
 Members met by `a` at different points give different vertices on `a` (`card_le_vertsOn`). This
 gives lower bounds for the number of vertices on a member through one centre (`verts_ge`), and
-`pair_le` bounds the number of triple points on two extreme members of two classes.
+`pair_le` bounds the sum of the numbers of triple points of one sign pattern, with product `-1`, on
+two members at matching ends of two sign classes.
 -/
 
 public section
@@ -66,7 +67,8 @@ theorem card_le_vertsOn {a : Fin n} {L : Finset (Fin n)} (ha : a ∉ L)
     obtain ⟨h1, h2⟩ := hf l (ne l hl)
     exact hL l hl l' hl' hll ⟨f l, h1, h2, h ▸ (hf l' (ne l' hl')).2⟩
 
-/-- A vertex `p` on `a` adds one to the count of members that avoid `p`. -/
+/-- If the members of `L` avoid the vertex `p` on `a` and meet `a` at pairwise different points,
+then `a` has at least `L.card + 1` vertices. -/
 theorem card_add_one_le_vertsOn {a : Fin n} {p : RP2} (hp : p ∈ A.vertexSet) (hpa : p ∈ A.curve a)
     {L : Finset (Fin n)} (hpL : ∀ l ∈ L, p ∉ A.curve l)
     (hL : ∀ l ∈ L, ∀ l' ∈ L, l ≠ l' → ¬ Conc A a l l') : L.card + 1 ≤ A.vertsOn a := by
@@ -109,8 +111,8 @@ theorem two_le_vertsOn_aux (hA : ¬ A.IsPencil) (i : Fin n) : 2 ≤ A.vertsOn i 
     (by simpa using hk) (by simp)
   simpa using this
 
-/-- The number of members through a point is at most the number of vertices on a member that avoids
-the point. -/
+/-- If the members of `L` pass through `p` and the arrangement is not a pencil, some member has at
+least `L.card` vertices. The proof takes a member that avoids `p`. -/
 theorem exists_card_le (hA : ¬ A.IsPencil) (p : RP2) {L : Finset (Fin n)}
     (hL : ∀ l ∈ L, p ∈ A.curve l) : ∃ i, L.card ≤ A.vertsOn i := by
   obtain ⟨d, hd⟩ := exists_avoiding hA p
@@ -294,8 +296,10 @@ theorem sg_eq_of_conc (S : Sides A) (hn : 2 ≤ n) (hA : ¬ A.IsPencil) {P Q R :
     norm_num at h1
   exact mul_left_cancel₀ h0 (h1.trans hstu.symm)
 
-/-- Triple points on two extreme members of two classes: at most one member of the third class
-passes through triple points on both. -/
+/-- For a sign pattern with product `-1`, take `a` and `b` at matching ends of their sign classes
+as specified by `hab`. At most one member of the third sign class passes through triple points on
+both, so the numbers of these triple points on `a` and on `b` add up to at most the size of that
+class plus one. -/
 theorem pair_le (S : Sides A) (hn : 2 ≤ n) (hA : ¬ A.IsPencil) {P Q R : S2} {r r' : Fin n → ℝ}
     (hr : RankProp S P Q R r r') {s t u : ℝ} (hstu : s * t * u = -1) {a b : Fin n}
     (ha : a ∈ cs S P Q R s) (hb : b ∈ cs S Q R P t)

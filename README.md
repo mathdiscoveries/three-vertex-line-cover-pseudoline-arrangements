@@ -12,9 +12,10 @@ all choices of the three vertices. Then
 - `f(K) = 2K + 1` for even `K ≥ 4`, and
 - `f(K) = 2K` for odd `K ≥ 3`.
 
-Pseudolines are arbitrary topological curves here. Nothing is assumed to be straight. Straight lines
-attain the maximum for every `K ≥ 2`. A pseudoline through two or three of the chosen vertices is
-counted once. This package states and proves the result in Lean 4 with Mathlib.
+A pseudoline here is a simple closed curve in the real projective plane with connected complement.
+Nothing is assumed to be straight. Straight lines attain the maximum for every `K ≥ 2`. A pseudoline
+through two or three of the chosen vertices is counted once. This package states and proves the
+result in Lean 4 with Mathlib.
 
 ## Scope and Verified Claims
 
@@ -40,18 +41,21 @@ The only axioms of the proved theorems are `propext`, `Classical.choice` and `Qu
 - `Solution.lean`: the same three statements, proved by the library.
 - `PseudolineNOver3LowerBou/Defs.lean`: the definitions.
 - `Lines.lean`: distinct straight lines form a pseudoline arrangement.
-- `LogLift.lean`: two closed curves in the plane cannot meet in one point only and cross there.
+- `LogLift.lean`: two simple closed curves in the plane cannot meet in one point only and cross there.
 - `Lift.lean`, `Separate.lean`, `Side.lean`: the lift of a pseudoline to the sphere and its two sides.
 - `Signs.lean`: signs and rankings of the pseudolines through three vertices.
-- `Count.lean`: vertices and triple points on the members of an arrangement, and theorem 3.
-- `Arith.lean`: the sum of the inequalities and the parity of `K` in the case of equality.
+- `Count.lean`: vertices and triple points on the members of an arrangement, and the lemma from which
+  theorem 3 follows.
+- `Arith.lean`: the weighted sum of the inequalities and the parity of `K` in the case of equality.
 - `Upper.lean`: the upper bound.
 - `Grid.lean`: straight arrangements that attain it.
 - `Main.lean`: the three compared theorems.
 - `Sanity.lean`: for the definitions of the statement a test that holds and one that fails, and
   witnesses for the hypotheses.
 - `HelperTests.lean`: the same two tests for the definitions that only the proofs use.
-- `Verify.lean`: prints the axioms of the compared theorems and of the library.
+- `Verify.lean`: prints the axioms of 257 selected declarations of the library and of its tests, the
+  three compared theorems among them. The local comparison of 16 definitions of `Challenge.lean` with
+  the library is a separate check and is not part of this count.
 - `BARRIERS.md`: the status of each theorem.
 - `sources/lean-proof.md`: the proof that Lean checks and how it differs from the written proof.
 

@@ -16,9 +16,11 @@ import Mathlib.Topology.Connected.LocallyPathConnected
 /-!
 # The two sides of a pseudoline on the sphere
 
-The lift of a pseudoline divides the sphere into two sides that the antipodal map exchanges.
-`exists_side` gives a function that is `1` on one side and `-1` on the other. `Sides` collects such
-functions for all members of an arrangement.
+Let `L` be a pseudoline whose full inverse image on the sphere is the range of a continuous path `Γ`
+with `Γ (t + 1) = -Γ t`. This inverse image divides the sphere into two sides that the antipodal map
+exchanges, and `exists_side` gives a function that is `1` on one side and `-1` on the other. In an
+arrangement of at least two members every member has such a path, and `exists_sides` gives such
+functions for all members, collected in `Sides`.
 -/
 
 public section
@@ -240,8 +242,8 @@ theorem eq_or_neg {x y : S2} (h : toRP2 x = toRP2 y) :
   · exact ⟨1, by norm_num, fun m => by ring⟩
   · exact ⟨-1, by norm_num, fun m => by rw [S.neg]; ring⟩
 
-/-- Along a member `ℓ`, the product of the side functions of two members through the same point `z`
-of `ℓ` is constant away from `z`. -/
+/-- Along a member `ℓ`, the product of the side functions of two other members through the same
+point `z` of `ℓ` is constant away from `z`. -/
 theorem pair_const (hn : 2 ≤ n) {l m m' : Fin n} (hm : l ≠ m) (hm' : l ≠ m') {z x y : S2}
     (hzl : toRP2 z ∈ A.curve l) (hzm : toRP2 z ∈ A.curve m) (hzm' : toRP2 z ∈ A.curve m')
     (hx : toRP2 x ∈ A.curve l) (hy : toRP2 y ∈ A.curve l) (hxz : toRP2 x ≠ toRP2 z)

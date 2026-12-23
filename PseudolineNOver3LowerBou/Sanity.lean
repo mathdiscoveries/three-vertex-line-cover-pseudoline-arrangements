@@ -217,7 +217,7 @@ theorem small_circle_isSimpleClosedCurve :
       · rw [g1]; simp only [z]; ring
       · rw [g2]; simp only [z]; ring
 
-/-- The complement of a small round circle has two components. -/
+/-- A small round circle is not a pseudoline: its complement is not connected. -/
 theorem small_circle_not_isPseudoline :
     ¬ IsPseudoline (toRP2 '' {x : S2 | (x : E3) 0 = 3 / 5}) := by
   rintro ⟨-, hconn⟩

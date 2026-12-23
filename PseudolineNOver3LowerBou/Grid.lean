@@ -17,9 +17,10 @@ import Mathlib.Tactic.Ring
 /-!
 # Straight arrangements that attain the bound
 
-For a set `U` of integers with `K - 1` elements and a set `D` of signs with `D * U ⊆ U`, the lines
-`x = c z` and `y = c z` for `c ∈ U`, `y = d x` for `d ∈ D`, and `z = 0` have at most `K` vertices on
-each line, and all of them pass through one of the three coordinate points.
+For a set `U` of `K - 1` integers that contains `0` and a set `D` of signs with `D * U ⊆ U` and
+`|D| + 2 ≤ K`, the lines `x = c z` and `y = c z` for `c ∈ U`, `y = d x` for `d ∈ D`, and `z = 0`
+have at most `K` vertices on each line, and all of them pass through one of the three coordinate
+points.
 -/
 
 public section
@@ -28,8 +29,8 @@ open Set
 
 namespace PseudolineNOver3LowerBou
 
-/-- If every vertex on `i` lies on one of the members `f k` with `k ∈ J`, then `i` has at most
-`J.card` vertices. -/
+/-- If every vertex on `i` lies on one of the members `f k` with `k ∈ J`, all different from `i`,
+then `i` has at most `J.card` vertices. -/
 theorem vertsOn_le {n : ℕ} {A : PseudolineArrangement n} {ι : Type*} {i : Fin n} (J : Finset ι)
     (f : ι → Fin n) (hf : ∀ k ∈ J, i ≠ f k)
     (h : ∀ p ∈ A.vertexSet, p ∈ A.curve i → ∃ k ∈ J, p ∈ A.curve (f k)) :

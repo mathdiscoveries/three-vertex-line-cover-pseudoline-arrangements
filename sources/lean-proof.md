@@ -10,7 +10,8 @@ file describes the Lean proof and names the main lemmas. All names are in the na
 The written proof uses the Jordan curve theorem on the sphere: the lift of a pseudoline bounds two
 opposite hemispheres. Lean does not use that theorem. The steps are these.
 
-1. Two closed curves in the plane cannot meet in one point only and cross there (`no_single_crossing`).
+1. Two simple closed curves in the plane cannot meet in one point only and cross there
+   (`no_single_crossing`).
    The proof follows a continuous logarithm of the difference of the two curves around the torus of
    parameters.
 2. A member that another member crosses lifts to a path `Γ` on the sphere with `Γ (t + 1) = -Γ t`
@@ -24,32 +25,38 @@ opposite hemispheres. Lean does not use that theorem. The steps are these.
 
 ## 2. Signs and rankings (`Signs`)
 
-Fix lifts `P`, `Q`, `R` of the three vertices. The members through exactly one of them form three
-classes. The sign of a member of the class of `P` is the product of its side function at `Q` and `R`,
-and cyclically.
+Fix lifts `P`, `Q`, `R` of three distinct vertices of an arrangement that is not a pencil. The members
+through exactly one of them form three classes. The sign of a member of the class of `P` is the product
+of its side function at `Q` and `R`, and cyclically.
 
 - Three concurrent members, one of each class, have signs with product `-1` (`sign_mul_of_concurrent`).
   This is Lemma 3.1 of the written proof.
-- Every member of a class carries a real number, its rank. Suppose that `a`, `a'` in the first class have
-  the same sign, that `b`, `b'` are in the second class, that `c` in the third class passes through
-  `a ∩ b'` and `a' ∩ b`, and that the ranks order the two pairs in the sense prescribed by the sign of
-  `c`. Then `c` passes through `a ∩ b` (`Centred.concurrent_of_rank`). This replaces Lemmas 3.2 and 3.3
-  of the written proof. The written proof orders each sign class separately in four restrictions and
-  then checks that the orders agree. In Lean one ranking of each class serves all sign patterns.
+- When all three classes are nonempty, every member of a class carries a real number, its rank. Suppose
+  that `a`, `a'` in the first class have the same sign, that `b`, `b'` are in the second class, that
+  `c` in the third class passes through `a ∩ b'` and `a' ∩ b`, and that the ranks order the two pairs
+  in the sense prescribed by the sign of `c`. Then `c` passes through `a ∩ b`
+  (`Centred.concurrent_of_rank`). This replaces Lemmas 3.2 and 3.3 of the written proof. The written
+  proof orders each sign class separately in four restrictions and then checks that the orders agree.
+  In Lean one ranking of each class serves all sign patterns.
 
 ## 3. Counting (`Count`)
 
 - A member through exactly one centre, say `a` in the class of `P`, has at least
   `1 + e + |class of Q| + |class of R| - t(a)` vertices, where `e` is `1` if a member joins `Q` and `R`
   and avoids `P`, and `0` otherwise, and `t(a)` is the number of triple points on `a` (`verts_ge`).
-- For extreme members `a` and `b` of two sign classes, the numbers of triple points of one sign pattern
-  on `a` and on `b` add up to at most the size of the third sign class plus one (`pair_le`).
-- `two_le_vertsOn_aux` is the third compared theorem.
+- Take one sign class of each centre, such that the product of the three signs is `-1`. Let `a` be the
+  lowest or the highest member, by rank, of the sign class of one centre, and let `b` be the member at
+  the matching end of the sign class of the next centre: the same end if the sign of the third class
+  is `1`, the opposite end if it is `-1`. Then the numbers of triple points of this sign pattern on `a`
+  and on `b` add up to at most the size of the third sign class plus one (`pair_le`).
+- In an arrangement that is not a pencil every member contains at least two vertices
+  (`two_le_vertsOn_aux`). The third compared theorem, `two_le_vertsOn` in `Main.lean`, follows from it.
 
 ## 4. The upper bound (`Arith`, `Upper`)
 
-`card_meeting_le` treats three distinct vertices and a bound `K` on the vertices of every member. `N` is
-the number of members through at least one of the three vertices.
+`card_meeting_le` treats three distinct vertices of an arrangement that is not a pencil and a bound
+`K` on the number of vertices on every member. `N` is the number of members through at least one of
+the three vertices.
 
 - **One of the three classes is empty.** At most `K` members pass through each vertex (`card_degree`).
   This gives `N ≤ 2K`.
@@ -59,15 +66,15 @@ the number of members through at least one of the three vertices.
 - **Collinear centres.** If one member passes through all three centres, the sign is constant on each
   class (`through_eq_empty`), so one of the cases above applies. The written proof treats collinear
   centres by a separate argument about chords of a disk.
-- **All six sign classes are nonempty.** Take the lowest and the highest member of each sign class. There
-  are 24 inequalities `pair_le` and 12 inequalities `verts_ge`. Their sum is `3 N' + 2 j ≤ 6 K`, where
-  `N'` counts the members through exactly one centre and `j ≤ 3` the members through two (`count_sum`).
-  So `N = N' + j ≤ 2K + 1`, and `N = 2K + 1` forces `j = 3` and equality in all 36 inequalities. The sum
-  of nine of these equations shows that `K` is even (`count_even`). The written proof first derives that
-  the two sign classes of each class have equal sizes and solves the equations in each restriction.
-  Lean does not need this.
+- **All six sign classes are nonempty.** Take the lowest and the highest member of each sign class.
+  There are 24 inequalities `pair_le` and 12 inequalities `verts_ge`. Adding the first 24 once and the
+  other 12 twice, and dividing by four, gives `3 N' + 2 j ≤ 6 K`, where `N'` counts the members through
+  exactly one centre and `j ≤ 3` the members through two (`count_sum`). So `N = N' + j ≤ 2K + 1`, and
+  `N = 2K + 1` forces `j = 3` and equality in all 36 inequalities. The sum of nine of these equations
+  shows that `K` is even (`count_even`). The written proof first derives that the two sign classes of
+  each class have equal sizes and solves the equations in each restriction. Lean does not need this.
 
-For `K = 2` every arrangement has at most three members (`le_three`).
+For `K = 2` every arrangement that is not a pencil has at most three members (`le_three`).
 
 ## 5. Arrangements that attain the bound (`Lines`, `Grid`)
 
@@ -79,7 +86,7 @@ at most `K` vertices (`exists_grid`). The choices are
 
 - `K = 2`: `U = {0}`, `D = ∅`, three lines;
 - even `K = 2m + 2 ≥ 4`: `U = {-m, …, m}`, `D = {1, -1}`, `2K + 1` lines;
-- odd `K`: `U = {0, …, K - 2}`, `D = {1}`, `2K` lines.
+- odd `K ≥ 3`: `U = {0, …, K - 2}`, `D = {1}`, `2K` lines.
 
 These are the arrangements of Section 6 of the written proof for the parameters `u_i = i`. The written
 proof allows any distinct positive real parameters. The theorem needs one arrangement for each `K`.

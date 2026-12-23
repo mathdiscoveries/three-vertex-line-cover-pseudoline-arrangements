@@ -194,8 +194,9 @@ theorem continuous_windFn (y₀ : E3) : Continuous fun e : E3 × E3 => windFn b 
   unfold windFn
   fun_prop
 
-/-- A nowhere zero function that changes sign after half a period on one side of a strip
-cannot be positive on the other side. -/
+/-- Let `F` be a continuous nowhere zero complex function on the plane with `F (s, 2k) = F (s, 0)`
+for all `s`. If its values on the line `s = 0` change sign under translation by `k`, its values on
+the line `s = 1` cannot all be positive real numbers. -/
 theorem no_winding {F : ℝ × ℝ → ℂ} (hF : Continuous F) (hF0 : ∀ e, F e ≠ 0) {k : ℝ} {g : ℝ → ℝ}
     (hg : ∀ t, 0 < g t) (hgc : Continuous g) (hg2 : g (0 + k + k) = g 0)
     (per : ∀ s, F (s, 0 + k + k) = F (s, 0)) (hlow : ∀ t, F (1, t) = ((g t : ℝ) : ℂ))

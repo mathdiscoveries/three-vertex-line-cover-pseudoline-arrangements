@@ -22,7 +22,8 @@ public section
 
 namespace PseudolineNOver3LowerBou
 
-/-- The sum of all the inequalities. -/
+/-- Adding the pair inequalities `hAB`, `hBC`, `hCA` once and the vertex inequalities `hA`, `hB`,
+`hC` twice, and dividing by four, gives this bound. -/
 theorem count_sum {K e₁ e₂ e₃ : ℕ} {p q r : Bool → ℕ} {a b c : Bool → Bool → Bool → ℕ}
     (hAB : ∀ s t l, a s l t + b t (l == xor s t) (xor s t) ≤ r (xor s t) + 1)
     (hBC : ∀ s t l, b s l t + c t (l == xor s t) (xor s t) ≤ p (xor s t) + 1)
@@ -108,8 +109,8 @@ theorem count_sum {K e₁ e₂ e₃ : ℕ} {p q r : Bool → ℕ} {a b c : Bool 
       K + c false false true + c false false false := hC false false
   linarith
 
-/-- If the sum of the inequalities is an equality, `K` is even: the parities of the nine equations
-`f3`, …, `f33` add up to the parity of `K`. -/
+/-- If the three joins of the centres are members and the bound of `count_sum` is an equality,
+`K` is even: the parities of the nine equations `f3`, …, `f33` add up to the parity of `K`. -/
 theorem count_even {K : ℕ} {p q r : Bool → ℕ} {a b c : Bool → Bool → Bool → ℕ}
     (hAB : ∀ s t l, a s l t + b t (l == xor s t) (xor s t) ≤ r (xor s t) + 1)
     (hBC : ∀ s t l, b s l t + c t (l == xor s t) (xor s t) ≤ p (xor s t) + 1)

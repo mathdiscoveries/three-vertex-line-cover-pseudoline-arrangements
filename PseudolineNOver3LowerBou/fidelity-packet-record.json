@@ -1,6 +1,6 @@
 {
   "inputs_sha256": {
-    "Challenge.lean": "e844098476fb85d9fa0a4da2cbec1992ae013d928200164325922e73b7d5b7e0",
+    "Challenge.lean": "ec601cd010f9440db83f9a3bccd8c2fc5f0854cf4ae3d8a8c652bcddb317f487",
     "lake-manifest.json": "a174b96df2526758bfd70f6a4d61538779555e563ae0ee050b62679ae80b3892",
     "lakefile.toml": "ec477092dfc75b0cdc292bb7e60a7dbe26f2629563af1df850fa9a5a429bb57a",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"

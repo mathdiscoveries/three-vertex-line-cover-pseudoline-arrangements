@@ -41,8 +41,8 @@ abbrev RP2 : Type := Quot SameOrAntipodal
 /-- The double cover from the unit sphere to the projective plane. -/
 def toRP2 (x : S2) : RP2 := Quot.mk SameOrAntipodal x
 
-/-- The straight line of the projective plane given by a linear subspace `W` of three-space
-(a plane through the origin, when `W` has dimension two). -/
+/-- The projectivization of a linear subspace `W` of three-space: the points of the projective plane
+given by the unit vectors in `W`. When `W` has dimension two, this is a straight projective line. -/
 def projLine (W : Submodule ℝ E3) : Set RP2 := toRP2 '' {x : S2 | (x : E3) ∈ W}
 
 /-! ## Pseudolines and arrangements -/

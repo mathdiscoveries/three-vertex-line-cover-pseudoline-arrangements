@@ -20,9 +20,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Continuous logarithms and closed curves that cross once
 
-`no_single_crossing`: two closed curves in the plane cannot meet in one point only and cross there.
-The proof follows a continuous logarithm of the difference of the two curves around the torus of
-parameters.
+`no_single_crossing`: two simple closed curves in the plane cannot meet in one point only and
+cross there. The proof follows a continuous logarithm of the difference of the two curves around the
+torus of parameters.
 -/
 
 public section
@@ -87,8 +87,8 @@ theorem exists_log_univ {F : ℝ × ℝ → ℂ} (hF : Continuous F) (h0 : ∀ x
     fun x _ => h0 x
   exact ⟨L, continuousOn_univ.1 hL, fun x => hL' x (mem_univ x)⟩
 
-/-- On a torus with one point removed, a nonvanishing function has a continuous logarithm near the
-removed point. -/
+/-- A continuous complex function on the torus, nonzero except possibly at one point, has a
+continuous logarithm on a punctured neighbourhood of that point. -/
 theorem exists_log_punctured {F : ℝ × ℝ → ℂ} (hF : Continuous F) {a b : ℝ} (ha : 0 < a)
     (hb : 0 < b) (pa : ∀ s t, F (s + a, t) = F (s, t)) (pb : ∀ s t, F (s, t + b) = F (s, t))
     (h0 : ∀ s t, F (s, t) = 0 → (∃ m : ℤ, s = m * a) ∧ ∃ k : ℤ, t = k * b) :
@@ -257,9 +257,10 @@ theorem exists_log_punctured {F : ℝ × ℝ → ℂ} (hF : Continuous F) {a b :
     · exact hL.continuousAt ((isOpen_univ.prod isOpen_Ioo).mem_nhds hmem)
     · rw [hev.self_of_nhds, hL' _ hmem]
 
-/-- Two closed curves in the plane that meet at one point only do not cross there. The chart `H`
-takes the first curve to the first axis and the second curve to the second axis, and `τ`, `τ'` find
-the parameters of the points of the curves near the common point `q`. -/
+/-- Two closed curves in the plane that meet at one point only, and pass through it once per period,
+do not cross there. The chart `H` takes the first curve to the first axis and the second curve to
+the second axis, and `τ`, `τ'` find the parameters of the points of the curves near the common
+point `q`. -/
 theorem no_single_crossing {G D : ℝ → ℂ} (hG : Continuous G) (hD : Continuous D) {a b : ℝ}
     (ha : 0 < a) (hb : 0 < b) (pG : ∀ s, G (s + a) = G s) (pD : ∀ t, D (t + b) = D t)
     (hcoin : ∀ s t, G s = D t → (∃ m : ℤ, s = m * a) ∧ ∃ k : ℤ, t = k * b)
