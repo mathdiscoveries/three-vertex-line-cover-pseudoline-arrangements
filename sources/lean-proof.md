@@ -7,8 +7,8 @@ file describes the Lean proof and names the main lemmas. All names are in the na
 
 ## 1. Two sides of a pseudoline (`LogLift`, `Lift`, `Separate`, `Side`)
 
-The written proof uses the Jordan curve theorem on the sphere: the lift of a pseudoline bounds two
-opposite hemispheres. Lean does not use that theorem. The steps are these.
+The written proof uses the Jordan curve theorem on the sphere: the lift of a pseudoline separates
+the sphere into two sides exchanged by the antipodal map. Lean does not use that theorem. The steps are these.
 
 1. Two simple closed curves in the plane cannot meet in one point only and cross there
    (`no_single_crossing`).
