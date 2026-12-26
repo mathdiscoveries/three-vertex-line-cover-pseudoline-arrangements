@@ -1,0 +1,32 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "grid_at_four",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "caps_checked": {
+      "auxiliary": false,
+      "key": "caps_checked",
+      "note": "Integer grids tested",
+      "ratio": null,
+      "raw": "19",
+      "tex": "19",
+      "word": "nineteen"
+    },
+    "grid_vertices": {
+      "auxiliary": false,
+      "key": "grid_vertices",
+      "note": "Distinct vertices at cap four",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    }
+  }
+}
