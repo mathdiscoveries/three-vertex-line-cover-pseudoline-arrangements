@@ -3,7 +3,7 @@
 > This package omits the external script described here.
 
 Claim: Exact Maximum Three-Vertex Line Cover in Pseudoline Arrangements with Bounded Vertices per Line
-Pod: pseudoline-n-over-3-lower-bou-split-26897d24511b; role: novelty.
+Role: novelty.
 Written with the external script (the literature-search skill).
 
 ## Budget
@@ -16,12 +16,12 @@ Written with the external script (the literature-search skill).
 | 2026-12-23T13:09:20Z | hexagon |  |  | pseudoline | 5 | 5 | records/20261223T130920Z-hexagon-pseudoline.json |
 | 2026-12-23T13:09:22Z | datacite |  |  | Lund AND (conjecture OR pseudoline) | 36 | 10 | records/20261223T130922Z-datacite-lund-and-conjecture-or-pseudoline.json |
 | 2026-12-23T13:09:30Z | oeis |  |  | 3,6,9,10,13,14,17,18 | 1 | 1 | records/20261223T130930Z-oeis-3-6-9-10-13-14-17-18.json |
-| 2026-12-23T13:09:35Z | scholar | pseudoline-n-over-3-lower-bou-split-26897d24511b | novelty | rank three oriented matroids union of three lines point degrees |  | 10 | records/20261223T130935Z-scholar-rank-three-oriented-matroids-union-of-th.json |
-| 2026-12-23T13:09:37Z | core | pseudoline-n-over-3-lower-bou-split-26897d24511b | novelty | linear hypergraph pairwise balanced design maximum degree three blocks | 31293026 | 10 | records/20261223T130937Z-core-linear-hypergraph-pairwise-balanced-desi.json |
-| 2026-12-23T13:10:29Z | scholar | pseudoline-n-over-3-lower-bou-split-26897d24511b | novelty | pseudoline arrangements "at most two vertices" maximum three pencils |  | 4 | records/20261223T131029Z-scholar-pseudoline-arrangements-at-most-two-vert.json |
-| 2026-12-23T13:10:33Z | scholar | pseudoline-n-over-3-lower-bou-split-26897d24511b | novelty | pseudoline arrangements "at most three vertices" maximum three pencils |  | 0 | records/20261223T131033Z-scholar-pseudoline-arrangements-at-most-three-ve.json |
-| 2026-12-23T13:10:35Z | scholar | pseudoline-n-over-3-lower-bou-split-26897d24511b | novelty | pseudoline arrangements "at most four vertices" maximum three pencils |  | 0 | records/20261223T131035Z-scholar-pseudoline-arrangements-at-most-four-ver.json |
-| 2026-12-23T13:10:37Z | scholar | pseudoline-n-over-3-lower-bou-split-26897d24511b | novelty | Dirac conjecture "three lines" point sets incident lines Akiyama three pencils |  | 4 | records/20261223T131037Z-scholar-dirac-conjecture-three-lines-point-sets.json |
+| 2026-12-23T13:09:35Z | scholar |  | novelty | rank three oriented matroids union of three lines point degrees |  | 10 | records/20261223T130935Z-scholar-rank-three-oriented-matroids-union-of-th.json |
+| 2026-12-23T13:09:37Z | core |  | novelty | linear hypergraph pairwise balanced design maximum degree three blocks | 31293026 | 10 | records/20261223T130937Z-core-linear-hypergraph-pairwise-balanced-desi.json |
+| 2026-12-23T13:10:29Z | scholar |  | novelty | pseudoline arrangements "at most two vertices" maximum three pencils |  | 4 | records/20261223T131029Z-scholar-pseudoline-arrangements-at-most-two-vert.json |
+| 2026-12-23T13:10:33Z | scholar |  | novelty | pseudoline arrangements "at most three vertices" maximum three pencils |  | 0 | records/20261223T131033Z-scholar-pseudoline-arrangements-at-most-three-ve.json |
+| 2026-12-23T13:10:35Z | scholar |  | novelty | pseudoline arrangements "at most four vertices" maximum three pencils |  | 0 | records/20261223T131035Z-scholar-pseudoline-arrangements-at-most-four-ver.json |
+| 2026-12-23T13:10:37Z | scholar |  | novelty | Dirac conjecture "three lines" point sets incident lines Akiyama three pencils |  | 4 | records/20261223T131037Z-scholar-dirac-conjecture-three-lines-point-sets.json |
 | 2026-12-23T13:11:14Z | arxiv |  |  | all:"straight lines K=2 Brimkov guarding triangle intersection points" | 0 | 0 | records/20261223T131114Z-arxiv-all-straight-lines-k-2-brimkov-guarding.json |
 | 2026-12-23T13:11:15Z | arxiv |  |  | all:"straight lines K=3 Brimkov guarding triangle medians intersection points" | 0 | 0 | records/20261223T131115Z-arxiv-all-straight-lines-k-3-brimkov-guarding.json |
 | 2026-12-23T13:11:22Z | arxiv |  |  | all:"straight lines K=4 Grünbaum A(9,1) guarding intersection points" | 0 | 0 | records/20261223T131122Z-arxiv-all-straight-lines-k-4-gr-nbaum-a-9-1-gu.json |

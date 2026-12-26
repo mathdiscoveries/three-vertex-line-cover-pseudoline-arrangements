@@ -5,8 +5,8 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou.Lines
-public import PseudolineNOver3LowerBou.Count
+public import ThreeVertexLineCoverPseudolineArrangements.Lines
+public import ThreeVertexLineCoverPseudolineArrangements.Count
 import Mathlib.Data.Int.Interval
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Data.Fintype.Sum
@@ -27,7 +27,7 @@ public section
 
 open Set
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 /-- If every vertex on `i` lies on one of the members `f k` with `k ∈ J`, all different from `i`,
 then `i` has at most `J.card` vertices. -/
@@ -374,4 +374,4 @@ theorem exists_extremal (K : ℕ) (hK : 2 ≤ K) :
     have e : 2 * (K - 1) + 1 + 1 = 2 * K := by omega
     rwa [e] at h
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

@@ -5,8 +5,8 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou.Lift
-public import PseudolineNOver3LowerBou.LogLift
+public import ThreeVertexLineCoverPseudolineArrangements.Lift
+public import ThreeVertexLineCoverPseudolineArrangements.LogLift
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -26,7 +26,7 @@ public section
 
 open Complex ComplexConjugate Set
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 /-- The nonzero vectors off the cone over a curve. -/
 @[expose] def OffCone (Q : ℝ → E3) : Set E3 := {x | x ≠ 0 ∧ ∀ t : ℝ, ∀ c : ℝ, 0 < c → x ≠ c • Q t}
@@ -296,4 +296,4 @@ theorem not_joinedIn_neg {Γ : ℝ → S2} (hΓ : Continuous Γ) (ho : ∀ t, Γ
   · rw [hb]
     exact (off _ hJ.target_mem).2 t c hc
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

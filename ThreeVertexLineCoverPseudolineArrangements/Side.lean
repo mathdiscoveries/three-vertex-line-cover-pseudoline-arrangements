@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou.Separate
+public import ThreeVertexLineCoverPseudolineArrangements.Separate
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import Mathlib.Tactic.Linarith
@@ -27,7 +27,7 @@ public section
 
 open Set Topology
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 theorem joinedIn_segment {U : Set S2} {Γ : ℝ → S2} (hc : Continuous Γ) {u v : ℝ} (huv : u ≤ v)
     (h : ∀ t ∈ Icc u v, Γ t ∈ U) : JoinedIn U (Γ u) (Γ v) := by
@@ -375,4 +375,4 @@ theorem exists_frame {n : ℕ} {A : PseudolineArrangement n} (S : Sides A) (hn :
     · exact con _ (hh l m₁ h₁).1 _ (hh l m₂ h₂).1 h'
     · exact (con _ (hh l m₂ h₂).1 _ (hh l m₁ h₁).1 h').symm
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

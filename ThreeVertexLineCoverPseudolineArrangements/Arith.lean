@@ -20,7 +20,7 @@ say whether two of the three centres are joined by a member.
 
 public section
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 /-- Adding the pair inequalities `hAB`, `hBC`, `hCA` once and the vertex inequalities `hA`, `hB`,
 `hC` twice, and dividing by four, gives this bound. -/
@@ -232,4 +232,4 @@ theorem count_arith (K e₁ e₂ e₃ : ℕ) (p q r : Bool → ℕ) (a b c : Boo
   have := count_even hAB hBC hCA hA hB hC (by omega)
   omega
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

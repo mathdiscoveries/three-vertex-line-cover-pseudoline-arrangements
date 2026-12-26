@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou.Defs
+public import ThreeVertexLineCoverPseudolineArrangements.Defs
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.Analysis.Convex.PathConnected
@@ -22,7 +22,7 @@ Distinct projective lines are pseudolines, and any two of them meet in one point
 
 public section
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 open Real Topology
 
@@ -471,4 +471,4 @@ theorem exists_line_arrangement (n : ℕ) (W : Fin n → Submodule ℝ E3)
     · exact ⟨h1, h2⟩
     · exact ⟨by simpa using h1, by simpa using h2⟩
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

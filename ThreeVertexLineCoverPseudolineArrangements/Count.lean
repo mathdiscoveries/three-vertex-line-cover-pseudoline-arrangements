@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou.Signs
+public import ThreeVertexLineCoverPseudolineArrangements.Signs
 import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Tactic.Linarith
@@ -25,7 +25,7 @@ public section
 
 open Set
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 namespace PseudolineArrangement
 
@@ -361,4 +361,4 @@ theorem pair_le (S : Sides A) (hn : 2 ≤ n) (hA : ¬ A.IsPencil) {P Q R : S2} {
   have h5 := Finset.card_union_add_card_inter U V
   omega
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

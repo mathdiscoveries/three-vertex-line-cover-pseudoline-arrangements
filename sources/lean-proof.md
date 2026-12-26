@@ -3,7 +3,7 @@
 `sources/proof.md` is the written proof. The Lean proof has the same counting idea and the same extremal
 examples up to coordinates. It reaches the geometric facts and the parity of `K` by other arguments. This
 file describes the Lean proof and names the main lemmas. All names are in the namespace
-`PseudolineNOver3LowerBou`. "Member" means a pseudoline of the arrangement.
+`ThreeVertexLineCoverPseudolineArrangements`. "Member" means a pseudoline of the arrangement.
 
 ## 1. Two sides of a pseudoline (`LogLift`, `Lift`, `Separate`, `Side`)
 

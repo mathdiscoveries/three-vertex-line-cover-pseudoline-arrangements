@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "PseudolineNOver3LowerBou",
+ "name": "ThreeVertexLineCoverPseudolineArrangements",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

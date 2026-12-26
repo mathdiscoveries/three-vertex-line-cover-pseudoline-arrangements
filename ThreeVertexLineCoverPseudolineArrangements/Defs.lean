@@ -20,7 +20,7 @@ arrangements, their vertices, and the pseudolines through a set of points.
 
 @[expose] public section
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 /-! ## The real projective plane -/
 
@@ -95,4 +95,4 @@ def linesMeeting (A : PseudolineArrangement n) (S : Finset RP2) : Set (Fin n) :=
 
 end PseudolineArrangement
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

@@ -5,8 +5,8 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou.Grid
-public import PseudolineNOver3LowerBou.Upper
+public import ThreeVertexLineCoverPseudolineArrangements.Grid
+public import ThreeVertexLineCoverPseudolineArrangements.Upper
 
 /-!
 # The exact maximum
@@ -17,7 +17,7 @@ The three compared theorems. The upper bound is `upper_bound`, the extremal arra
 
 public section
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 /-- **Main theorem.** Let `K ≥ 2`. Consider all arrangements of at least three pseudolines, not all
 through one point, with at most `K` vertices on every pseudoline, and all sets `S` of three distinct
@@ -54,4 +54,4 @@ theorem two_le_vertsOn {n : ℕ} (A : PseudolineArrangement n) (hA : ¬ A.IsPenc
     2 ≤ A.vertsOn i :=
   two_le_vertsOn_aux hA i
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

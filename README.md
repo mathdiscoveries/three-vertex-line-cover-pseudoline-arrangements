@@ -23,23 +23,23 @@ result in Lean 4 with Mathlib.
 hypothesis from the literature. There is no `sorry` outside `Challenge.lean` and no `native_decide`.
 The only axioms of the proved theorems are `propext`, `Classical.choice` and `Quot.sound`.
 
-1. `PseudolineNOver3LowerBou.three_center_max`: the main theorem. For every integer `K ≥ 2`, over all
+1. `ThreeVertexLineCoverPseudolineArrangements.three_center_max`: the main theorem. For every integer `K ≥ 2`, over all
    arrangements of at least three pseudolines, not all through one point, with at most `K` vertices on
    every pseudoline, and all choices of three distinct vertices, the largest number of pseudolines
    through at least one of the three vertices is `3` for `K = 2`, `2K + 1` for even `K ≥ 4`, and `2K`
    for odd `K`. It contains the upper bound for every such arrangement and an arrangement that attains
    it.
-2. `PseudolineNOver3LowerBou.three_center_max_straight`: for every integer `K ≥ 2`, the same maximum,
+2. `ThreeVertexLineCoverPseudolineArrangements.three_center_max_straight`: for every integer `K ≥ 2`, the same maximum,
    with the same conditions and the same value, over arrangements in which every pseudoline is a
    straight projective line.
-3. `PseudolineNOver3LowerBou.two_le_vertsOn`: if the pseudolines of an arrangement do not all pass
+3. `ThreeVertexLineCoverPseudolineArrangements.two_le_vertsOn`: if the pseudolines of an arrangement do not all pass
    through one point, every one of them contains at least two vertices. This is why `K` starts at `2`.
 
 ## Layout
 
 - `Challenge.lean`: the definitions and the three statements, on top of Mathlib only.
 - `Solution.lean`: the same three statements, proved by the library.
-- `PseudolineNOver3LowerBou/Defs.lean`: the definitions.
+- `ThreeVertexLineCoverPseudolineArrangements/Defs.lean`: the definitions.
 - `Lines.lean`: distinct straight lines form a pseudoline arrangement.
 - `LogLift.lean`: two simple closed curves in the plane cannot meet in one point only and cross there.
 - `Lift.lean`, `Separate.lean`, `Side.lean`: the lift of a pseudoline to the sphere and its two sides.
@@ -90,8 +90,8 @@ OpenAlex. The later paper search included its citing works.
 ## Verification
 
 ```sh
-lake build PseudolineNOver3LowerBou PseudolineNOver3LowerBou.Sanity Solution
-lake env lean PseudolineNOver3LowerBou/Verify.lean
+lake build ThreeVertexLineCoverPseudolineArrangements ThreeVertexLineCoverPseudolineArrangements.Sanity Solution
+lake env lean ThreeVertexLineCoverPseudolineArrangements/Verify.lean
 ```
 
 Companion archive page:

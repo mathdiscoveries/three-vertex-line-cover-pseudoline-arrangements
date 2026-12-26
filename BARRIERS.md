@@ -1,4 +1,4 @@
-# Formalization Status (`PseudolineNOver3LowerBou`)
+# Formalization Status (`ThreeVertexLineCoverPseudolineArrangements`)
 
 **Remaining barriers: 0 of 3 compared theorems. External hypotheses: 0.**
 

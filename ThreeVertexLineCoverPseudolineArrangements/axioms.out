@@ -1,0 +1,497 @@
+'ThreeVertexLineCoverPseudolineArrangements.three_center_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.three_center_max_straight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.two_le_vertsOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Centred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Centred.ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Centred.ba' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Centred.bipartite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Centred.concurrent_of_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Centred.exists_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Centred.order_next' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Centred.order_prev' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Centred.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Centred.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Conc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Conc.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.CrossAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.E3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Frame.conc_of_h_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Frame.e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Frame.e_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Frame.e_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Frame.e_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Frame.exch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Frame.h_eq_of_conc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Frame.h_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Frame.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Frame.toRP2_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.basisPt_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.basisPt_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.both_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.both_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.centred_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.centred_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.cl_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.cl_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.conc_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.conc_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.corners_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.corners_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.cs_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.cs_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.dir_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.dir_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.e_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.e_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.exists_off_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.frame_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.frame_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.horiz_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.horiz_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.isLift_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.isLift_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.offCone_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.offCone_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.only_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.only_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.rankProp_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.rankProp_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.sg_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.sg_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.sgn_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.sgn_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.sides_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.sides_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.signAction_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.signAction_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.through_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.through_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.tn_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.tn_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.windFn_fails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.HelperTests.windFn_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.IsLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.IsLift.antiperiodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.IsLift.local_param' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.IsLift.mem_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.IsLift.neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.IsLift.periodic_or_antiperiodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.IsLift.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.IsPseudoline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve.exists_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.OffCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Only.ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.IsPencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.eq_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.exists_common' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.exists_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.exists_lift_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.exists_sides' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.finite_vertexSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.infinite_curve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.linesMeeting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertexSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertsOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.RP2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.RP2_not_subsingleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.RankProp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.S2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.S2_ne_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.SameOrAntipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Sides.eq_or_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Sides.pair_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Sides.sg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.Sides.sg_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.arrangement_curves_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.basisPt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_S2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_projLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_vertexSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.basisPt_notMem_projLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.card_add_one_le_vertsOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.card_cl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.card_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.card_joining' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.card_le_vertsOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.card_meeting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.card_meeting_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.cl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.const_of_exp_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.continuous_horiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.continuous_toRP2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.continuous_windFn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.coordinate_line_isPseudoline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.coordinate_line_isSimpleClosedCurve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.coordinate_lines_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.corners_subset_vertexSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.count_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.count_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.count_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.crossAt_projLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.dir_coe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_basis_last' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_common_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_coordinate_triangle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_cos_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_line_arrangement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_log_punctured' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_log_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_param' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_path_of_joinedIn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_planar_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_plane_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_sgn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.exists_two_points_RP2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.ext_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.finrank_E3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.finrank_E3_ne_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.height_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.horiz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.horiz_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.horiz_mul_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.horiz_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.horiz_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.inner_eq_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.isConnected_compl_projLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.isCoveringMap_toRP2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.isPseudoline_projLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.isQuotientMap_toRP2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.isSimpleClosedCurve_projLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.joinedIn_neg_S2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.joinedIn_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.joined_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.mem_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.mem_cl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.mem_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.mul_windFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.no_closed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.no_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.no_single_crossing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.no_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.norm_S2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.norm_cos_sin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.norm_sq_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.notMem_vertexSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.not_crossAt_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.not_joinedIn_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.not_sameOrAntipodal_basisPt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.only_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.pair_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.pair_marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.point_not_isSimpleClosedCurve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.projLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.projLine_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.repeated_line_not_arrangement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sameOrAntipodal_equivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sameOrAntipodal_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sg_eq_of_conc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sg_eq_or' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sgn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sgn_beq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sgn_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sgn_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sgn_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.signAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sign_mul_of_concurrent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.small_circle_isSimpleClosedCurve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.small_circle_not_isPseudoline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.stereo_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sub_const_of_exp_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.sum_sgn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.three_le_of_not_isPencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.through_eq_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.through_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.tn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.tn_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.toRP2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.toRP2_antipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.toRP2_basisPt_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.toRP2_basisPt_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.toRP2_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.toRP2_eq_of_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.toRP2_mem_projLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.toRP2_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.toRP2_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.triangle_attains_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.triangle_linesMeeting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.triangle_linesMeeting_ncard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.triangle_not_isPencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.triangle_vertsOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.triangle_vertsOn_ne_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.two_curves_isPencil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.two_le_vertsOn_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.vertsOn_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.verts_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.windFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.windFn_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.windFn_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.windFn_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max' does not depend on any axioms
+'ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max_straight' does not depend on any axioms
+'ThreeVertexLineCoverPseudolineArrangements.witness_two_le_vertsOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.zero_notMem_linesMeeting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ThreeVertexLineCoverPseudolineArrangements.zero_not_S2' depends on axioms: [propext, Classical.choice, Quot.sound]

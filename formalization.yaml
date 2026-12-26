@@ -30,9 +30,9 @@ sources:
     id: "https://hexagonmath.org/abs/2612.00175"
     type: paper
     location: "hexagon:2612.00175 (2026), Section 3.1"
-    relationship: background
+    relationship: adapts
     author_endorsement: participated
-    note: "The square grid of 4u + 5 straight lines with at most 2u + 2 vertices on each. It gives the lower bound 2K + 1 for even K ≥ 4."
+    note: "Supplies the even-K square-grid construction of 4u + 5 straight lines (at most 2u + 2 vertices per line) adapted here to attain the compared maximum 2K + 1 for every even K ≥ 4."
   - title: "A Pseudoline Counterexample to the Strong Dirac Conjecture"
     authors:
       - "Ben D. Lund"
@@ -154,12 +154,12 @@ sources:
 lean:
   version: "leanprover/lean4:v4.35.0"
   mathlib_version: "v4.35.0"
-  target: "PseudolineNOver3LowerBou"
+  target: "ThreeVertexLineCoverPseudolineArrangements"
   challenge_file: "Challenge.lean"
   solution_file: "Solution.lean"
   comparator_config: "comparator.json"
-  verify_file: "PseudolineNOver3LowerBou/Verify.lean"
-  sanity_file: "PseudolineNOver3LowerBou/Sanity.lean"
+  verify_file: "ThreeVertexLineCoverPseudolineArrangements/Verify.lean"
+  sanity_file: "ThreeVertexLineCoverPseudolineArrangements/Sanity.lean"
 
 verification:
   status: "verified"
@@ -198,7 +198,7 @@ review:
   reviewers: []
 
 alignment:
-  namespace: "PseudolineNOver3LowerBou"
+  namespace: "ThreeVertexLineCoverPseudolineArrangements"
   theorems:
     - name: "three_center_max"
       informal: "Let K ≥ 2 be an integer. Over all arrangements of at least three pseudolines, not all through one point, with at most K vertices on every pseudoline, and all choices of three distinct vertices, the largest number of pseudolines through at least one of the three vertices is 3 for K = 2, 2K + 1 for even K ≥ 4, and 2K for odd K."

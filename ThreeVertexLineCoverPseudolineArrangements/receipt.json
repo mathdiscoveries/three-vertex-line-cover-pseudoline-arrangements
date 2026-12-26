@@ -1,0 +1,2171 @@
+{
+  "status": "PASS",
+  "verify_file": "ThreeVertexLineCoverPseudolineArrangements/Verify.lean",
+  "declarations_verified": 257,
+  "axioms_stdout_sha256": "d61265c5ffcd73251cb7d15c342e160821974558b8b56b378fcf434bad655797",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 90,
+      "kind": "junk_value_api",
+      "declaration": "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertsOn",
+      "api": ".ncard",
+      "snippet": "(A.vertexSet ∩ A.curve i).ncard",
+      "details": [
+        ".ncard",
+        "Set.ncard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 108,
+      "kind": "junk_value_api",
+      "declaration": "ThreeVertexLineCoverPseudolineArrangements.three_center_max",
+      "api": ".ncard",
+      "snippet": "(S : Set RP2) ⊆ A.vertexSet ∧ S.card = 3 ∧ u = (A.linesMeeting S).ncard}",
+      "details": [
+        ".ncard",
+        "Set.ncard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 118,
+      "kind": "junk_value_api",
+      "declaration": "ThreeVertexLineCoverPseudolineArrangements.three_center_max_straight",
+      "api": ".ncard",
+      "snippet": "(S : Set RP2) ⊆ A.vertexSet ∧ S.card = 3 ∧ u = (A.linesMeeting S).ncard}",
+      "details": [
+        ".ncard",
+        "Set.ncard"
+      ],
+      "sources": [
+        "static",
+        "kernel"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 3,
+    "exact_lean_claims": 3,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 3,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "errors": []
+  },
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max": "Exists fun K => Exists fun x => True",
+      "ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max_straight": "Exists fun K => Exists fun x => True",
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max": "∀ (K : Nat),   instLENat.le 2 K →     IsGreatest       (Set.ofPred fun u =>         Exists fun n =>           Exists fun A =>             Exists fun S =>               And (instLENat.le 3 n)                 (And (Not A.IsPencil)                   (And (∀ (i : Fin n), instLENat.le (A.vertsOn i) K)                     (And (Set.instLE.le (Finset.instSetLike.coe S) A.vertexSet)                       (And (Eq S.card 3) (Eq u (A.linesMeeting S).ncard))))))       (ite (Eq K 2) 3 (ite (Even K) (instHAdd.hAdd (instHMul.hMul 2 K) 1) (instHMul.hMul 2 K)))",
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max_straight": "∀ (K : Nat),   instLENat.le 2 K →     IsGreatest       (Set.ofPred fun u =>         Exists fun n =>           Exists fun A =>             Exists fun S =>               And                 (∀ (i : Fin n),                   Exists fun W =>                     And (Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2)                       (Eq (A.curve i) (ThreeVertexLineCoverPseudolineArrangements.projLine W)))                 (And (instLENat.le 3 n)                   (And (Not A.IsPencil)                     (And (∀ (i : Fin n), instLENat.le (A.vertsOn i) K)                       (And (Set.instLE.le (Finset.instSetLike.coe S) A.vertexSet)                         (And (Eq S.card 3) (Eq u (A.linesMeeting S).ncard)))))))       (ite (Eq K 2) 3 (ite (Even K) (instHAdd.hAdd (instHMul.hMul 2 K) 1) (instHMul.hMul 2 K)))",
+      "ThreeVertexLineCoverPseudolineArrangements.two_le_vertsOn": "∀ {n : Nat} (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n),   Not A.IsPencil → ∀ (i : Fin n), instLENat.le 2 (A.vertsOn i)",
+      "ThreeVertexLineCoverPseudolineArrangements.Centred": "{n : Nat} →   {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} →     {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} →       {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2} →         ThreeVertexLineCoverPseudolineArrangements.Frame S X →           ThreeVertexLineCoverPseudolineArrangements.S2 →             ThreeVertexLineCoverPseudolineArrangements.S2 → ThreeVertexLineCoverPseudolineArrangements.S2 → Prop",
+      "ThreeVertexLineCoverPseudolineArrangements.Centred.ab": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   {F : ThreeVertexLineCoverPseudolineArrangements.Frame S X} {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.Centred F P Q R →     ∀ {a b : Fin n},       ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →         ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →           Not (Set.instMembership.mem (A.curve b) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X a)))",
+      "ThreeVertexLineCoverPseudolineArrangements.Centred.ba": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   {F : ThreeVertexLineCoverPseudolineArrangements.Frame S X} {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.Centred F P Q R →     ∀ {a b : Fin n},       ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →         ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →           Not (Set.instMembership.mem (A.curve a) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X b)))",
+      "ThreeVertexLineCoverPseudolineArrangements.Centred.bipartite": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   {F : ThreeVertexLineCoverPseudolineArrangements.Frame S X} {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.Centred F P Q R →     ∀ {a a' b b' : Fin n},       ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →         ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a' →           ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →             ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b' →               Eq (instHMul.hMul (F.e a b) (F.e a' b)) (instHMul.hMul (F.e a b') (F.e a' b'))",
+      "ThreeVertexLineCoverPseudolineArrangements.Centred.concurrent_of_rank": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   {F : ThreeVertexLineCoverPseudolineArrangements.Frame S X} {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.Centred F P Q R →     ∀ {u v w : Fin n → Real} {b₀ c₀ : Fin n},       ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b₀ →         ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c₀ →           (∀ (a b : Fin n),               ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →                 ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →                   Eq (F.e a b) (Real.instNeg.neg (instHMul.hMul (instHMul.hMul (S.sg R P b) (u a)) (v b)))) →             (∀ (b c : Fin n),                 ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →                   ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c →                     Eq (F.e b c) (Real.instNeg.neg (instHMul.hMul (instHMul.hMul (S.sg P Q c) (v b)) (w c)))) →               (∀ (c a : Fin n),                   ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c →                     ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →                       Eq (F.e c a) (Real.instNeg.neg (instHMul.hMul (instHMul.hMul (S.sg Q R a) (w c)) (u a)))) →                 ∀ {a a' b b' c : Fin n},                   ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →                     ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a' →                       ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →                         ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b' →                           ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c →                             Eq (S.sg Q R a) (S.sg Q R a') →                               ThreeVertexLineCoverPseudolineArrangements.Conc A a b' c →                                 ThreeVertexLineCoverPseudolineArrangements.Conc A a' b c →                                   Real.instLE.le 0                                       (instHMul.hMul                                         (instHSub.hSub (instHMul.hMul (instHMul.hMul (S.sg R P b₀) (v b₀)) (F.h b₀ a'))                                           (instHMul.hMul (instHMul.hMul (S.sg R P b₀) (v b₀)) (F.h b₀ a)))                                         (instHMul.hMul (S.sg P Q c)                                           (instHSub.hSub                                             (instHMul.hMul (instHMul.hMul (S.sg P Q c₀) (w c₀)) (F.h c₀ b'))                                             (instHMul.hMul (instHMul.hMul (S.sg P Q c₀) (w c₀)) (F.h c₀ b))))) →                                     ThreeVertexLineCoverPseudolineArrangements.Conc A a b c",
+      "ThreeVertexLineCoverPseudolineArrangements.Centred.exists_split": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   {F : ThreeVertexLineCoverPseudolineArrangements.Frame S X} {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.Centred F P Q R →     ∀ {b₀ c₀ : Fin n},       ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b₀ →         ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c₀ →           Exists fun u =>             Exists fun v =>               Exists fun w =>                 And                   (∀ (a b : Fin n),                     ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →                       ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →                         Eq (F.e a b) (Real.instNeg.neg (instHMul.hMul (instHMul.hMul (S.sg R P b) (u a)) (v b))))                   (And                     (∀ (b c : Fin n),                       ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →                         ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c →                           Eq (F.e b c) (Real.instNeg.neg (instHMul.hMul (instHMul.hMul (S.sg P Q c) (v b)) (w c))))                     (∀ (c a : Fin n),                       ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c →                         ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →                           Eq (F.e c a) (Real.instNeg.neg (instHMul.hMul (instHMul.hMul (S.sg Q R a) (w c)) (u a)))))",
+      "ThreeVertexLineCoverPseudolineArrangements.Centred.order_next": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   {F : ThreeVertexLineCoverPseudolineArrangements.Frame S X} {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.Centred F P Q R →     ∀ {u v : Fin n → Real},       (∀ (a b : Fin n),           ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →             ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →               Eq (F.e a b) (Real.instNeg.neg (instHMul.hMul (instHMul.hMul (S.sg R P b) (u a)) (v b)))) →         ∀ {a a' b : Fin n},           ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →             ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a' →               Ne a a' →                 ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →                   Real.instLT.lt 0                     (instHMul.hMul (instHMul.hMul (instHMul.hMul (u a') (S.s a (F.p a' b))) (S.s a Q))                       (instHSub.hSub (instHMul.hMul (instHMul.hMul (S.sg R P b) (v b)) (F.h b a'))                         (instHMul.hMul (instHMul.hMul (S.sg R P b) (v b)) (F.h b a))))",
+      "ThreeVertexLineCoverPseudolineArrangements.Centred.order_prev": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   {F : ThreeVertexLineCoverPseudolineArrangements.Frame S X} {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.Centred F P Q R →     ∀ {u w : Fin n → Real},       (∀ (c a : Fin n),           ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c →             ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →               Eq (F.e c a) (Real.instNeg.neg (instHMul.hMul (instHMul.hMul (S.sg Q R a) (w c)) (u a)))) →         ∀ {a a' c : Fin n},           ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →             ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a' →               Ne a a' →                 ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c →                   Eq (S.sg Q R a) (S.sg Q R a') →                     Real.instLT.lt 0                       (instHMul.hMul                         (instHMul.hMul (instHMul.hMul (instHMul.hMul (u a') (S.s a (F.p a' c))) (S.s a Q)) (w c))                         (instHSub.hSub (F.h c a') (F.h c a)))",
+      "ThreeVertexLineCoverPseudolineArrangements.Centred.rotate": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   {F : ThreeVertexLineCoverPseudolineArrangements.Frame S X} {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.Centred F P Q R →     ThreeVertexLineCoverPseudolineArrangements.Centred F Q R P",
+      "ThreeVertexLineCoverPseudolineArrangements.Centred.triple": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   {F : ThreeVertexLineCoverPseudolineArrangements.Frame S X} {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.Centred F P Q R →     ∀ {a b c : Fin n},       ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →         ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →           ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c →             Eq (instHMul.hMul (instHMul.hMul (F.e a b) (F.e b c)) (F.e c a))               (Real.instNeg.neg (instHMul.hMul (instHMul.hMul (S.sg Q R a) (S.sg R P b)) (S.sg P Q c)))",
+      "ThreeVertexLineCoverPseudolineArrangements.Conc": "{n : Nat} → ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n → Fin n → Fin n → Fin n → Prop",
+      "ThreeVertexLineCoverPseudolineArrangements.Conc.rotate": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} {a b c : Fin n},   ThreeVertexLineCoverPseudolineArrangements.Conc A a b c → ThreeVertexLineCoverPseudolineArrangements.Conc A b c a",
+      "ThreeVertexLineCoverPseudolineArrangements.CrossAt": "Set ThreeVertexLineCoverPseudolineArrangements.RP2 →   Set ThreeVertexLineCoverPseudolineArrangements.RP2 → ThreeVertexLineCoverPseudolineArrangements.RP2 → Prop",
+      "ThreeVertexLineCoverPseudolineArrangements.E3": "Type",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame": "{n : Nat} →   {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} →     ThreeVertexLineCoverPseudolineArrangements.Sides A → (Fin n → ThreeVertexLineCoverPseudolineArrangements.S2) → Type",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.conc_of_h_eq": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   (F : ThreeVertexLineCoverPseudolineArrangements.Frame S X) {a b c : Fin n},   Not (Set.instMembership.mem (A.curve a) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X c))) →     Not (Set.instMembership.mem (A.curve b) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X c))) →       Eq (F.h c a) (F.h c b) → ThreeVertexLineCoverPseudolineArrangements.Conc A a b c",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.e": "{n : Nat} →   {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} →     {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} →       {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2} →         ThreeVertexLineCoverPseudolineArrangements.Frame S X → Fin n → Fin n → Real",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.e_comm": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   (F : ThreeVertexLineCoverPseudolineArrangements.Frame S X) (l m : Fin n), Eq (F.e l m) (F.e m l)",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.e_spec": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   (F : ThreeVertexLineCoverPseudolineArrangements.Frame S X) {l m : Fin n},   Ne l m →     Not (Set.instMembership.mem (A.curve m) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X l))) →       Not (Set.instMembership.mem (A.curve l) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X m))) →         ∀ (k : Fin n), Eq (S.s k (F.p l m)) (instHMul.hMul (F.e l m) (S.s k (F.p m l)))",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.e_sq": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   (F : ThreeVertexLineCoverPseudolineArrangements.Frame S X) (l m : Fin n), Eq (instHMul.hMul (F.e l m) (F.e l m)) 1",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.exch": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   (F : ThreeVertexLineCoverPseudolineArrangements.Frame S X) {l m m' : Fin n},   Not (Set.instMembership.mem (A.curve m) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X l))) →     Not (Set.instMembership.mem (A.curve m') (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X l))) →       Ne (F.h l m) (F.h l m') →         Eq (instHMul.hMul (S.s m (F.p l m')) (S.s m' (F.p l m)))           (Real.instNeg.neg (instHMul.hMul (S.s m (X l)) (S.s m' (X l))))",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.h_eq_of_conc": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   (F : ThreeVertexLineCoverPseudolineArrangements.Frame S X) {a b c : Fin n},   Ne c a →     Not (Set.instMembership.mem (A.curve a) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X c))) →       Not (Set.instMembership.mem (A.curve b) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X c))) →         ThreeVertexLineCoverPseudolineArrangements.Conc A a b c → Eq (F.h c a) (F.h c b)",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.h_ne": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   (F : ThreeVertexLineCoverPseudolineArrangements.Frame S X) {l m m' : Fin n}   {z : ThreeVertexLineCoverPseudolineArrangements.S2},   Ne m m' →     Set.instMembership.mem (A.curve m) (ThreeVertexLineCoverPseudolineArrangements.toRP2 z) →       Set.instMembership.mem (A.curve m') (ThreeVertexLineCoverPseudolineArrangements.toRP2 z) →         Not (Set.instMembership.mem (A.curve l) (ThreeVertexLineCoverPseudolineArrangements.toRP2 z)) →           Not (Set.instMembership.mem (A.curve m) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X l))) →             Not (Set.instMembership.mem (A.curve m') (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X l))) →               Ne (F.h l m) (F.h l m')",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.order": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   (F : ThreeVertexLineCoverPseudolineArrangements.Frame S X) {l m m' : Fin n},   Not (Set.instMembership.mem (A.curve m) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X l))) →     Not (Set.instMembership.mem (A.curve m') (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X l))) →       Ne (F.h l m) (F.h l m') →         Real.instLT.lt 0           (instHMul.hMul (Real.instNeg.neg (instHMul.hMul (S.s m (F.p l m')) (S.s m (X l))))             (instHSub.hSub (F.h l m') (F.h l m)))",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.toRP2_p": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2}   (F : ThreeVertexLineCoverPseudolineArrangements.Frame S X) {l m : Fin n},   Ne l m →     Not (Set.instMembership.mem (A.curve m) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X l))) →       Not (Set.instMembership.mem (A.curve l) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X m))) →         Eq (ThreeVertexLineCoverPseudolineArrangements.toRP2 (F.p l m))           (ThreeVertexLineCoverPseudolineArrangements.toRP2 (F.p m l))",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.basisPt_fails": "Ne ((ThreeVertexLineCoverPseudolineArrangements.basisPt 0).val.ofLp 1) 1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.basisPt_holds": "Eq ((ThreeVertexLineCoverPseudolineArrangements.basisPt 0).val.ofLp 0) 1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.both_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     Not       (SetLike.instMembership.mem         (ThreeVertexLineCoverPseudolineArrangements.both A (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)           (ThreeVertexLineCoverPseudolineArrangements.basisPt 1) (ThreeVertexLineCoverPseudolineArrangements.basisPt 2))         1)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.both_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     SetLike.instMembership.mem       (ThreeVertexLineCoverPseudolineArrangements.both A (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)         (ThreeVertexLineCoverPseudolineArrangements.basisPt 1) (ThreeVertexLineCoverPseudolineArrangements.basisPt 2))       0",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.centred_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (S : ThreeVertexLineCoverPseudolineArrangements.Sides A)       (F :         ThreeVertexLineCoverPseudolineArrangements.Frame S fun i =>           ThreeVertexLineCoverPseudolineArrangements.basisPt (instHAdd.hAdd i 1)),       Not         (ThreeVertexLineCoverPseudolineArrangements.Centred F (ThreeVertexLineCoverPseudolineArrangements.basisPt 2)           (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) (ThreeVertexLineCoverPseudolineArrangements.basisPt 0))",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.centred_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (S : ThreeVertexLineCoverPseudolineArrangements.Sides A)       (F :         ThreeVertexLineCoverPseudolineArrangements.Frame S fun i =>           ThreeVertexLineCoverPseudolineArrangements.basisPt (instHAdd.hAdd i 1)),       ThreeVertexLineCoverPseudolineArrangements.Centred F (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)         (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.cl_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (i : Fin 3),       Not         (SetLike.instMembership.mem           (ThreeVertexLineCoverPseudolineArrangements.cl A (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)             (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)             (ThreeVertexLineCoverPseudolineArrangements.basisPt 2))           i)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.cl_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     SetLike.instMembership.mem       (ThreeVertexLineCoverPseudolineArrangements.cl A (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)         (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) (ThreeVertexLineCoverPseudolineArrangements.basisPt 0))       0",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.conc_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     Not (ThreeVertexLineCoverPseudolineArrangements.Conc A 0 1 2)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.conc_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ThreeVertexLineCoverPseudolineArrangements.Conc A 0 0 1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.corners_fails": "∀ (u : ThreeVertexLineCoverPseudolineArrangements.S2),   Ne (u.val.ofLp 0) 0 →     Ne (u.val.ofLp 1) 0 →       Not         (SetLike.instMembership.mem ThreeVertexLineCoverPseudolineArrangements.corners           (ThreeVertexLineCoverPseudolineArrangements.toRP2 u))",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.corners_holds": "SetLike.instMembership.mem ThreeVertexLineCoverPseudolineArrangements.corners   (ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0))",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.cs_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),       Not         (SetLike.instMembership.mem           (ThreeVertexLineCoverPseudolineArrangements.cs S (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)             (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)             (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) (-1))           0)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.cs_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),       SetLike.instMembership.mem         (ThreeVertexLineCoverPseudolineArrangements.cs S (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)           (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)           1)         0",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.dir_fails": "∀   (h :     Ne       (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg         (ThreeVertexLineCoverPseudolineArrangements.basisPt 0).val)       0),   Ne     (ThreeVertexLineCoverPseudolineArrangements.dir       (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg         (ThreeVertexLineCoverPseudolineArrangements.basisPt 0).val)       h)     (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.dir_holds": "∀ (h : Ne (instHSMul.hSMul 2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0).val) 0),   Eq     (ThreeVertexLineCoverPseudolineArrangements.dir       (instHSMul.hSMul 2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0).val) h)     (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.e_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3)   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A)   (F :     ThreeVertexLineCoverPseudolineArrangements.Frame S fun i =>       ThreeVertexLineCoverPseudolineArrangements.basisPt (instHAdd.hAdd i 1)),   Ne (F.e 0 1) 0",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.e_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3)   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A)   (F :     ThreeVertexLineCoverPseudolineArrangements.Frame S fun i =>       ThreeVertexLineCoverPseudolineArrangements.basisPt (instHAdd.hAdd i 1)),   Eq (F.e 0 0) 1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.exists_off_point": "Exists fun u => And (Ne (u.val.ofLp 0) 0) (Ne (u.val.ofLp 1) 0)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.frame_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),       Not (Exists fun F => Eq (F.p 0 1) (ThreeVertexLineCoverPseudolineArrangements.basisPt 1))",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.frame_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),       Nonempty         (ThreeVertexLineCoverPseudolineArrangements.Frame S fun i =>           ThreeVertexLineCoverPseudolineArrangements.basisPt (instHAdd.hAdd i 1))",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.horiz_fails": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3),   Ne (ThreeVertexLineCoverPseudolineArrangements.horiz b (OrthonormalBasis.instFunLike.coe b 2)) 1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.horiz_holds": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3),   Eq (ThreeVertexLineCoverPseudolineArrangements.horiz b (OrthonormalBasis.instFunLike.coe b 0)) 1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.isLift_fails": "∀ (L : Set ThreeVertexLineCoverPseudolineArrangements.RP2) (x : ThreeVertexLineCoverPseudolineArrangements.S2),   Not (ThreeVertexLineCoverPseudolineArrangements.IsLift L fun x_1 => x)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.isLift_holds": "Exists fun Γ =>   ThreeVertexLineCoverPseudolineArrangements.IsLift     (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp 0) 0)) Γ",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.offCone_fails": "Not   (Set.instMembership.mem     (ThreeVertexLineCoverPseudolineArrangements.OffCone fun x =>       (ThreeVertexLineCoverPseudolineArrangements.basisPt 0).val)     (instHSMul.hSMul 2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0).val))",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.offCone_holds": "Set.instMembership.mem   (ThreeVertexLineCoverPseudolineArrangements.OffCone fun x =>     (ThreeVertexLineCoverPseudolineArrangements.basisPt 0).val)   (ThreeVertexLineCoverPseudolineArrangements.basisPt 1).val",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.only_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (i : Fin 3),       Not         (ThreeVertexLineCoverPseudolineArrangements.Only A (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)           (ThreeVertexLineCoverPseudolineArrangements.basisPt 1) (ThreeVertexLineCoverPseudolineArrangements.basisPt 2)           i)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.only_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ThreeVertexLineCoverPseudolineArrangements.Only A (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)       (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) 0",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.rankProp_fails": "Not   (∀ (n : Nat) (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n)     (S : ThreeVertexLineCoverPseudolineArrangements.Sides A) (P Q R : ThreeVertexLineCoverPseudolineArrangements.S2),     ThreeVertexLineCoverPseudolineArrangements.RankProp S P Q R (fun x => 0) fun x => 0)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.rankProp_holds": "Exists fun n =>   Exists fun A =>     Exists fun S =>       Exists fun P =>         Exists fun Q =>           Exists fun R =>             Exists fun a =>               Exists fun b =>                 Exists fun c =>                   Exists fun r =>                     Exists fun r' =>                       And (ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a)                         (And (ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b)                           (And (ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c)                             (And (ThreeVertexLineCoverPseudolineArrangements.Conc A a b c)                               (ThreeVertexLineCoverPseudolineArrangements.RankProp S P Q R r r'))))",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.sg_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),       Ne         (S.sg (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)           (instInvolutiveNegElemSphereOfNat.neg (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)) 0)         1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.sg_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),       Eq         (S.sg (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)           (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) 0)         1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.sgn_fails": "Ne (ThreeVertexLineCoverPseudolineArrangements.sgn Bool.false) 1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.sgn_holds": "Eq (ThreeVertexLineCoverPseudolineArrangements.sgn Bool.true) 1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.sides_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3) (i : Fin 3),   Not (Exists fun S => Eq (S.s i) fun x => 1)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.sides_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   Nonempty (ThreeVertexLineCoverPseudolineArrangements.Sides A)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.signAction_fails": "∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2), Ne (instHSMul.hSMul (-1) x) x",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.signAction_holds": "∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),   Eq (instHSMul.hSMul (-1) x) (instInvolutiveNegElemSphereOfNat.neg x)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.through_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (i : Fin 3),       Not         (SetLike.instMembership.mem           (ThreeVertexLineCoverPseudolineArrangements.through A (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)             (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)             (ThreeVertexLineCoverPseudolineArrangements.basisPt 2))           i)",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.through_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     SetLike.instMembership.mem       (ThreeVertexLineCoverPseudolineArrangements.through A (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)         (ThreeVertexLineCoverPseudolineArrangements.basisPt 2) (ThreeVertexLineCoverPseudolineArrangements.basisPt 2))       0",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.tn_fails": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (S : ThreeVertexLineCoverPseudolineArrangements.Sides A) (u : ThreeVertexLineCoverPseudolineArrangements.S2),       Ne (u.val.ofLp 0) 0 →         Ne           (ThreeVertexLineCoverPseudolineArrangements.tn S u (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)             (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) 0             (Real.instNeg.neg (S.sg (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) u 0)))           1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.tn_holds": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (S : ThreeVertexLineCoverPseudolineArrangements.Sides A) (u : ThreeVertexLineCoverPseudolineArrangements.S2),       Ne (u.val.ofLp 0) 0 →         Ne (u.val.ofLp 1) 0 →           Eq             (ThreeVertexLineCoverPseudolineArrangements.tn S u (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)               (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) 0               (S.sg (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) u 0))             1",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.windFn_fails": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3),   Ne     (ThreeVertexLineCoverPseudolineArrangements.windFn b (OrthonormalBasis.instFunLike.coe b 0)       (OrthonormalBasis.instFunLike.coe b 2) (OrthonormalBasis.instFunLike.coe b 0))     0",
+      "ThreeVertexLineCoverPseudolineArrangements.HelperTests.windFn_holds": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3),   Eq     (ThreeVertexLineCoverPseudolineArrangements.windFn b (OrthonormalBasis.instFunLike.coe b 2)       (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg (OrthonormalBasis.instFunLike.coe b 2))       (OrthonormalBasis.instFunLike.coe b 2))     8",
+      "ThreeVertexLineCoverPseudolineArrangements.IsLift": "Set ThreeVertexLineCoverPseudolineArrangements.RP2 → (Real → ThreeVertexLineCoverPseudolineArrangements.S2) → Prop",
+      "ThreeVertexLineCoverPseudolineArrangements.IsLift.antiperiodic": "∀ {L L' : Set ThreeVertexLineCoverPseudolineArrangements.RP2}   {Γ Δ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.IsLift L Γ →     ThreeVertexLineCoverPseudolineArrangements.IsLift L' Δ →       ∀ {p : ThreeVertexLineCoverPseudolineArrangements.RP2},         Eq (Set.instInter.inter L L') (Set.instSingletonSet.singleton p) →           ThreeVertexLineCoverPseudolineArrangements.CrossAt L L' p → Function.Antiperiodic Γ 1",
+      "ThreeVertexLineCoverPseudolineArrangements.IsLift.local_param": "∀ {L : Set ThreeVertexLineCoverPseudolineArrangements.RP2} {Γ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.IsLift L Γ →     Exists fun U =>       And (Filter.instMembership.mem (nhds (Γ 0)) U)         (Exists fun τ =>           And             (ContinuousOn τ               (Set.ofPred fun x =>                 And (Set.instMembership.mem U x)                   (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 x))))             (∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),               Set.instMembership.mem U x →                 Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 x) →                   And (Eq (Γ (τ x)) x) (Real.instLT.lt (abs (τ x)) 1)))",
+      "ThreeVertexLineCoverPseudolineArrangements.IsLift.mem_curve": "∀ {L : Set ThreeVertexLineCoverPseudolineArrangements.RP2} {Γ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.IsLift L Γ →     ∀ (s : Real), Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 (Γ s))",
+      "ThreeVertexLineCoverPseudolineArrangements.IsLift.neg": "∀ {L : Set ThreeVertexLineCoverPseudolineArrangements.RP2} {Γ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.IsLift L Γ →     ThreeVertexLineCoverPseudolineArrangements.IsLift L fun s => instInvolutiveNegElemSphereOfNat.neg (Γ s)",
+      "ThreeVertexLineCoverPseudolineArrangements.IsLift.periodic_or_antiperiodic": "∀ {L : Set ThreeVertexLineCoverPseudolineArrangements.RP2} {Γ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.IsLift L Γ → Or (Function.Periodic Γ 1) (Function.Antiperiodic Γ 1)",
+      "ThreeVertexLineCoverPseudolineArrangements.IsLift.translate": "∀ {L : Set ThreeVertexLineCoverPseudolineArrangements.RP2} {Γ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.IsLift L Γ →     ∀ (s₀ : Real), ThreeVertexLineCoverPseudolineArrangements.IsLift L fun s => Γ (instHAdd.hAdd s₀ s)",
+      "ThreeVertexLineCoverPseudolineArrangements.IsPseudoline": "Set ThreeVertexLineCoverPseudolineArrangements.RP2 → Prop",
+      "ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve": "Set ThreeVertexLineCoverPseudolineArrangements.RP2 → Prop",
+      "ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve.exists_lift": "∀ {L : Set ThreeVertexLineCoverPseudolineArrangements.RP2},   ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve L →     Exists fun Γ => ThreeVertexLineCoverPseudolineArrangements.IsLift L Γ",
+      "ThreeVertexLineCoverPseudolineArrangements.OffCone": "(Real → ThreeVertexLineCoverPseudolineArrangements.E3) → Set ThreeVertexLineCoverPseudolineArrangements.E3",
+      "ThreeVertexLineCoverPseudolineArrangements.Only": "{n : Nat} →   ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n →     ThreeVertexLineCoverPseudolineArrangements.S2 →       ThreeVertexLineCoverPseudolineArrangements.S2 → ThreeVertexLineCoverPseudolineArrangements.S2 → Fin n → Prop",
+      "ThreeVertexLineCoverPseudolineArrangements.Only.ne": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2} {a b : Fin n},   ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →     ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b → Ne a b",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement": "Nat → Type",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.IsPencil": "{n : Nat} → ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n → Prop",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.eq_of_mem": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} {i j : Fin n},   Ne i j →     ∀ {p q : ThreeVertexLineCoverPseudolineArrangements.RP2},       Set.instMembership.mem (A.curve i) p →         Set.instMembership.mem (A.curve j) p →           Set.instMembership.mem (A.curve i) q → Set.instMembership.mem (A.curve j) q → Eq p q",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.exists_common": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} {i j : Fin n},   Ne i j → Exists fun p => And (Set.instMembership.mem (A.curve i) p) (Set.instMembership.mem (A.curve j) p)",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.exists_lift": "∀ {n : Nat} (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n),   instLENat.le 2 n →     ∀ (i : Fin n),       Exists fun Γ =>         And (Continuous Γ)           (And (∀ (t : Real), Eq (Γ (instHAdd.hAdd t 1)) (instInvolutiveNegElemSphereOfNat.neg (Γ t)))             (And               (∀ (s t : Real),                 Eq (ThreeVertexLineCoverPseudolineArrangements.toRP2 (Γ s))                     (ThreeVertexLineCoverPseudolineArrangements.toRP2 (Γ t)) →                   Exists fun m => Eq s (instHAdd.hAdd t m.cast))               (∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),                 Iff (Set.instMembership.mem (A.curve i) (ThreeVertexLineCoverPseudolineArrangements.toRP2 x))                   (Set.instMembership.mem (Set.range Γ) x))))",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.exists_lift_at": "∀ {n : Nat} (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n),   instLENat.le 2 n →     ∀ (i : Fin n) {x : ThreeVertexLineCoverPseudolineArrangements.S2},       Set.instMembership.mem (A.curve i) (ThreeVertexLineCoverPseudolineArrangements.toRP2 x) →         Exists fun Γ =>           And (Continuous Γ)             (And (∀ (t : Real), Eq (Γ (instHAdd.hAdd t 1)) (instInvolutiveNegElemSphereOfNat.neg (Γ t)))               (And                 (∀ (s t : Real),                   Eq (ThreeVertexLineCoverPseudolineArrangements.toRP2 (Γ s))                       (ThreeVertexLineCoverPseudolineArrangements.toRP2 (Γ t)) →                     Exists fun m => Eq s (instHAdd.hAdd t m.cast))                 (And                   (∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),                     Iff (Set.instMembership.mem (A.curve i) (ThreeVertexLineCoverPseudolineArrangements.toRP2 x))                       (Set.instMembership.mem (Set.range Γ) x))                   (Eq (Γ 0) x))))",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.exists_sides": "∀ {n : Nat} (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n),   instLENat.le 2 n → Nonempty (ThreeVertexLineCoverPseudolineArrangements.Sides A)",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.finite_vertexSet": "∀ {n : Nat} (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n), A.vertexSet.Finite",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.infinite_curve": "∀ {n : Nat} (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n),   instLENat.le 2 n → ∀ (i : Fin n), (A.curve i).Infinite",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.linesMeeting": "{n : Nat} →   ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n →     Finset ThreeVertexLineCoverPseudolineArrangements.RP2 → Set (Fin n)",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertexSet": "{n : Nat} →   ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n →     Set ThreeVertexLineCoverPseudolineArrangements.RP2",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertsOn": "{n : Nat} → ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n → Fin n → Nat",
+      "ThreeVertexLineCoverPseudolineArrangements.RP2": "Type",
+      "ThreeVertexLineCoverPseudolineArrangements.RP2_not_subsingleton": "Not (Subsingleton ThreeVertexLineCoverPseudolineArrangements.RP2)",
+      "ThreeVertexLineCoverPseudolineArrangements.RankProp": "{n : Nat} →   {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} →     ThreeVertexLineCoverPseudolineArrangements.Sides A →       ThreeVertexLineCoverPseudolineArrangements.S2 →         ThreeVertexLineCoverPseudolineArrangements.S2 →           ThreeVertexLineCoverPseudolineArrangements.S2 → (Fin n → Real) → (Fin n → Real) → Prop",
+      "ThreeVertexLineCoverPseudolineArrangements.S2": "Type",
+      "ThreeVertexLineCoverPseudolineArrangements.S2_ne_neg": "∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2), Ne x (instInvolutiveNegElemSphereOfNat.neg x)",
+      "ThreeVertexLineCoverPseudolineArrangements.SameOrAntipodal": "ThreeVertexLineCoverPseudolineArrangements.S2 → ThreeVertexLineCoverPseudolineArrangements.S2 → Prop",
+      "ThreeVertexLineCoverPseudolineArrangements.Sides": "{n : Nat} → ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n → Type",
+      "ThreeVertexLineCoverPseudolineArrangements.Sides.eq_or_neg": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A) {x y : ThreeVertexLineCoverPseudolineArrangements.S2},   Eq (ThreeVertexLineCoverPseudolineArrangements.toRP2 x) (ThreeVertexLineCoverPseudolineArrangements.toRP2 y) →     Exists fun e => And (Eq (instHMul.hMul e e) 1) (∀ (m : Fin n), Eq (S.s m x) (instHMul.hMul e (S.s m y)))",
+      "ThreeVertexLineCoverPseudolineArrangements.Sides.pair_const": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),   instLENat.le 2 n →     ∀ {l m m' : Fin n},       Ne l m →         Ne l m' →           ∀ {z x y : ThreeVertexLineCoverPseudolineArrangements.S2},             Set.instMembership.mem (A.curve l) (ThreeVertexLineCoverPseudolineArrangements.toRP2 z) →               Set.instMembership.mem (A.curve m) (ThreeVertexLineCoverPseudolineArrangements.toRP2 z) →                 Set.instMembership.mem (A.curve m') (ThreeVertexLineCoverPseudolineArrangements.toRP2 z) →                   Set.instMembership.mem (A.curve l) (ThreeVertexLineCoverPseudolineArrangements.toRP2 x) →                     Set.instMembership.mem (A.curve l) (ThreeVertexLineCoverPseudolineArrangements.toRP2 y) →                       Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 x)                           (ThreeVertexLineCoverPseudolineArrangements.toRP2 z) →                         Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 y)                             (ThreeVertexLineCoverPseudolineArrangements.toRP2 z) →                           Eq (instHMul.hMul (S.s m x) (S.s m' x)) (instHMul.hMul (S.s m y) (S.s m' y))",
+      "ThreeVertexLineCoverPseudolineArrangements.Sides.sg": "{n : Nat} →   {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} →     ThreeVertexLineCoverPseudolineArrangements.Sides A →       ThreeVertexLineCoverPseudolineArrangements.S2 → ThreeVertexLineCoverPseudolineArrangements.S2 → Fin n → Real",
+      "ThreeVertexLineCoverPseudolineArrangements.Sides.sg_sq": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A) {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2}   {a : Fin n},   ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a → Eq (instHMul.hMul (S.sg Q R a) (S.sg Q R a)) 1",
+      "ThreeVertexLineCoverPseudolineArrangements.arrangement_curves_ne": "∀ {n : Nat} (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n) (i j : Fin n),   Ne i j → Ne (A.curve i) (A.curve j)",
+      "ThreeVertexLineCoverPseudolineArrangements.basisPt": "Fin 3 → ThreeVertexLineCoverPseudolineArrangements.S2",
+      "ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_S2": "Exists fun x => Eq x.val (EuclideanSpace.single 0 1)",
+      "ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_projLine": "Set.instMembership.mem   (ThreeVertexLineCoverPseudolineArrangements.projLine     (Submodule.span Real         (Set.instSingletonSet.singleton (ThreeVertexLineCoverPseudolineArrangements.basisPt 0).val)).orthogonal)   (ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 1))",
+      "ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_vertexSet": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (k : Fin 3),       Set.instMembership.mem A.vertexSet         (ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt k))",
+      "ThreeVertexLineCoverPseudolineArrangements.basisPt_notMem_projLine": "Not   (Set.instMembership.mem     (ThreeVertexLineCoverPseudolineArrangements.projLine       (Submodule.span Real           (Set.instSingletonSet.singleton (ThreeVertexLineCoverPseudolineArrangements.basisPt 0).val)).orthogonal)     (ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)))",
+      "ThreeVertexLineCoverPseudolineArrangements.both": "{n : Nat} →   ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n →     ThreeVertexLineCoverPseudolineArrangements.S2 →       ThreeVertexLineCoverPseudolineArrangements.S2 → ThreeVertexLineCoverPseudolineArrangements.S2 → Finset (Fin n)",
+      "ThreeVertexLineCoverPseudolineArrangements.card_add_one_le_vertsOn": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} {a : Fin n}   {p : ThreeVertexLineCoverPseudolineArrangements.RP2},   Set.instMembership.mem A.vertexSet p →     Set.instMembership.mem (A.curve a) p →       ∀ {L : Finset (Fin n)},         (∀ (l : Fin n), SetLike.instMembership.mem L l → Not (Set.instMembership.mem (A.curve l) p)) →           (∀ (l : Fin n),               SetLike.instMembership.mem L l →                 ∀ (l' : Fin n),                   SetLike.instMembership.mem L l' →                     Ne l l' → Not (ThreeVertexLineCoverPseudolineArrangements.Conc A a l l')) →             instLENat.le (instHAdd.hAdd L.card 1) (A.vertsOn a)",
+      "ThreeVertexLineCoverPseudolineArrangements.card_cl": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A) (P Q R : ThreeVertexLineCoverPseudolineArrangements.S2),   Eq (ThreeVertexLineCoverPseudolineArrangements.cl A P Q R).card     (instHAdd.hAdd (ThreeVertexLineCoverPseudolineArrangements.cs S P Q R 1).card       (ThreeVertexLineCoverPseudolineArrangements.cs S P Q R (-1)).card)",
+      "ThreeVertexLineCoverPseudolineArrangements.card_degree": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n},   Not A.IsPencil →     ∀ {K : Nat},       (∀ (i : Fin n), instLENat.le (A.vertsOn i) K) →         ∀ (P Q R : ThreeVertexLineCoverPseudolineArrangements.S2),           instLENat.le             (instHAdd.hAdd               (instHAdd.hAdd                 (instHAdd.hAdd (ThreeVertexLineCoverPseudolineArrangements.cl A P Q R).card                   (ThreeVertexLineCoverPseudolineArrangements.both A Q R P).card)                 (ThreeVertexLineCoverPseudolineArrangements.both A R P Q).card)               (ThreeVertexLineCoverPseudolineArrangements.through A P Q R).card)             K",
+      "ThreeVertexLineCoverPseudolineArrangements.card_joining": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},   Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q) (ThreeVertexLineCoverPseudolineArrangements.toRP2 R) →     instLENat.le       (instHAdd.hAdd (ThreeVertexLineCoverPseudolineArrangements.both A P Q R).card         (ThreeVertexLineCoverPseudolineArrangements.through A P Q R).card)       1",
+      "ThreeVertexLineCoverPseudolineArrangements.card_le_vertsOn": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} {a : Fin n} {L : Finset (Fin n)},   Not (SetLike.instMembership.mem L a) →     (∀ (l : Fin n),         SetLike.instMembership.mem L l →           ∀ (l' : Fin n),             SetLike.instMembership.mem L l' →               Ne l l' → Not (ThreeVertexLineCoverPseudolineArrangements.Conc A a l l')) →       instLENat.le L.card (A.vertsOn a)",
+      "ThreeVertexLineCoverPseudolineArrangements.card_meeting": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2} {T : Finset ThreeVertexLineCoverPseudolineArrangements.RP2},   (∀ (p : ThreeVertexLineCoverPseudolineArrangements.RP2),       Iff (SetLike.instMembership.mem T p)         (Or (Eq p (ThreeVertexLineCoverPseudolineArrangements.toRP2 P))           (Or (Eq p (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q))             (Eq p (ThreeVertexLineCoverPseudolineArrangements.toRP2 R))))) →     Eq (A.linesMeeting T).ncard       (instHAdd.hAdd         (instHAdd.hAdd           (instHAdd.hAdd             (instHAdd.hAdd (ThreeVertexLineCoverPseudolineArrangements.cl A P Q R).card               (ThreeVertexLineCoverPseudolineArrangements.cl A Q R P).card)             (ThreeVertexLineCoverPseudolineArrangements.cl A R P Q).card)           (instHAdd.hAdd             (instHAdd.hAdd (ThreeVertexLineCoverPseudolineArrangements.both A P Q R).card               (ThreeVertexLineCoverPseudolineArrangements.both A Q R P).card)             (ThreeVertexLineCoverPseudolineArrangements.both A R P Q).card))         (ThreeVertexLineCoverPseudolineArrangements.through A P Q R).card)",
+      "ThreeVertexLineCoverPseudolineArrangements.card_meeting_le": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n},   instLENat.le 2 n →     Not A.IsPencil →       ∀ {K : Nat},         (∀ (i : Fin n), instLENat.le (A.vertsOn i) K) →           ∀ {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},             Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 P)                 (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q) →               Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q)                   (ThreeVertexLineCoverPseudolineArrangements.toRP2 R) →                 Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 R)                     (ThreeVertexLineCoverPseudolineArrangements.toRP2 P) →                   Set.instMembership.mem A.vertexSet (ThreeVertexLineCoverPseudolineArrangements.toRP2 P) →                     Set.instMembership.mem A.vertexSet (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q) →                       Set.instMembership.mem A.vertexSet (ThreeVertexLineCoverPseudolineArrangements.toRP2 R) →                         ∀ {T : Finset ThreeVertexLineCoverPseudolineArrangements.RP2},                           (∀ (p : ThreeVertexLineCoverPseudolineArrangements.RP2),                               Iff (SetLike.instMembership.mem T p)                                 (Or (Eq p (ThreeVertexLineCoverPseudolineArrangements.toRP2 P))                                   (Or (Eq p (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q))                                     (Eq p (ThreeVertexLineCoverPseudolineArrangements.toRP2 R))))) →                             And (instLENat.le (A.linesMeeting T).ncard (instHAdd.hAdd (instHMul.hMul 2 K) 1))                               (Eq (instHMod.hMod K 2) 1 → instLENat.le (A.linesMeeting T).ncard (instHMul.hMul 2 K))",
+      "ThreeVertexLineCoverPseudolineArrangements.cl": "{n : Nat} →   ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n →     ThreeVertexLineCoverPseudolineArrangements.S2 →       ThreeVertexLineCoverPseudolineArrangements.S2 → ThreeVertexLineCoverPseudolineArrangements.S2 → Finset (Fin n)",
+      "ThreeVertexLineCoverPseudolineArrangements.const_of_exp_eq_one": "∀ {X : Type u_1} [inst : TopologicalSpace X] {S : Set X},   IsPreconnected S →     ∀ {f : X → Complex},       ContinuousOn f S →         (∀ (x : X), Set.instMembership.mem S x → Eq (Complex.exp (f x)) 1) →           ∀ {x y : X}, Set.instMembership.mem S x → Set.instMembership.mem S y → Eq (f x) (f y)",
+      "ThreeVertexLineCoverPseudolineArrangements.continuous_horiz": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3),   Continuous (ThreeVertexLineCoverPseudolineArrangements.horiz b)",
+      "ThreeVertexLineCoverPseudolineArrangements.continuous_toRP2": "Continuous ThreeVertexLineCoverPseudolineArrangements.toRP2",
+      "ThreeVertexLineCoverPseudolineArrangements.continuous_windFn": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   (y₀ : ThreeVertexLineCoverPseudolineArrangements.E3),   Continuous fun e => ThreeVertexLineCoverPseudolineArrangements.windFn b y₀ e.fst e.snd",
+      "ThreeVertexLineCoverPseudolineArrangements.coordinate_line_isPseudoline": "ThreeVertexLineCoverPseudolineArrangements.IsPseudoline   (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp 0) 0))",
+      "ThreeVertexLineCoverPseudolineArrangements.coordinate_line_isSimpleClosedCurve": "ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve   (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp 0) 0))",
+      "ThreeVertexLineCoverPseudolineArrangements.coordinate_lines_cross": "ThreeVertexLineCoverPseudolineArrangements.CrossAt   (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp 0) 0))   (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp 1) 0))   (ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 2))",
+      "ThreeVertexLineCoverPseudolineArrangements.corners": "Finset ThreeVertexLineCoverPseudolineArrangements.RP2",
+      "ThreeVertexLineCoverPseudolineArrangements.corners_subset_vertexSet": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     Set.instLE.le (Finset.instSetLike.coe ThreeVertexLineCoverPseudolineArrangements.corners) A.vertexSet",
+      "ThreeVertexLineCoverPseudolineArrangements.count_arith": "∀ (K e₁ e₂ e₃ : Nat) (p q r : Bool → Nat) (a b c : Bool → Bool → Bool → Nat),   (∀ (s t l : Bool),       instLENat.le (instHAdd.hAdd (a s l t) (b t (instBEqOfDecidableEq.beq l (s.xor t)) (s.xor t)))         (instHAdd.hAdd (r (s.xor t)) 1)) →     (∀ (s t l : Bool),         instLENat.le (instHAdd.hAdd (b s l t) (c t (instBEqOfDecidableEq.beq l (s.xor t)) (s.xor t)))           (instHAdd.hAdd (p (s.xor t)) 1)) →       (∀ (s t l : Bool),           instLENat.le (instHAdd.hAdd (c s l t) (a t (instBEqOfDecidableEq.beq l (s.xor t)) (s.xor t)))             (instHAdd.hAdd (q (s.xor t)) 1)) →         (∀ (s l : Bool),             instLENat.le               (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 1 e₁) (instHAdd.hAdd (q Bool.true) (q Bool.false)))                 (instHAdd.hAdd (r Bool.true) (r Bool.false)))               (instHAdd.hAdd (instHAdd.hAdd K (a s l Bool.true)) (a s l Bool.false))) →           (∀ (s l : Bool),               instLENat.le                 (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 1 e₂) (instHAdd.hAdd (r Bool.true) (r Bool.false)))                   (instHAdd.hAdd (p Bool.true) (p Bool.false)))                 (instHAdd.hAdd (instHAdd.hAdd K (b s l Bool.true)) (b s l Bool.false))) →             (∀ (s l : Bool),                 instLENat.le                   (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 1 e₃) (instHAdd.hAdd (p Bool.true) (p Bool.false)))                     (instHAdd.hAdd (q Bool.true) (q Bool.false)))                   (instHAdd.hAdd (instHAdd.hAdd K (c s l Bool.true)) (c s l Bool.false))) →               instLENat.le e₁ 1 →                 instLENat.le e₂ 1 →                   instLENat.le e₃ 1 →                     And                       (instLENat.le                         (instHAdd.hAdd                           (instHAdd.hAdd                             (instHAdd.hAdd (instHAdd.hAdd (p Bool.true) (p Bool.false))                               (instHAdd.hAdd (q Bool.true) (q Bool.false)))                             (instHAdd.hAdd (r Bool.true) (r Bool.false)))                           (instHAdd.hAdd (instHAdd.hAdd e₁ e₂) e₃))                         (instHAdd.hAdd (instHMul.hMul 2 K) 1))                       (Eq (instHMod.hMod K 2) 1 →                         instLENat.le                           (instHAdd.hAdd                             (instHAdd.hAdd                               (instHAdd.hAdd (instHAdd.hAdd (p Bool.true) (p Bool.false))                                 (instHAdd.hAdd (q Bool.true) (q Bool.false)))                               (instHAdd.hAdd (r Bool.true) (r Bool.false)))                             (instHAdd.hAdd (instHAdd.hAdd e₁ e₂) e₃))                           (instHMul.hMul 2 K))",
+      "ThreeVertexLineCoverPseudolineArrangements.count_even": "∀ {K : Nat} {p q r : Bool → Nat} {a b c : Bool → Bool → Bool → Nat},   (∀ (s t l : Bool),       instLENat.le (instHAdd.hAdd (a s l t) (b t (instBEqOfDecidableEq.beq l (s.xor t)) (s.xor t)))         (instHAdd.hAdd (r (s.xor t)) 1)) →     (∀ (s t l : Bool),         instLENat.le (instHAdd.hAdd (b s l t) (c t (instBEqOfDecidableEq.beq l (s.xor t)) (s.xor t)))           (instHAdd.hAdd (p (s.xor t)) 1)) →       (∀ (s t l : Bool),           instLENat.le (instHAdd.hAdd (c s l t) (a t (instBEqOfDecidableEq.beq l (s.xor t)) (s.xor t)))             (instHAdd.hAdd (q (s.xor t)) 1)) →         (∀ (s l : Bool),             instLENat.le               (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 1 1) (instHAdd.hAdd (q Bool.true) (q Bool.false)))                 (instHAdd.hAdd (r Bool.true) (r Bool.false)))               (instHAdd.hAdd (instHAdd.hAdd K (a s l Bool.true)) (a s l Bool.false))) →           (∀ (s l : Bool),               instLENat.le                 (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 1 1) (instHAdd.hAdd (r Bool.true) (r Bool.false)))                   (instHAdd.hAdd (p Bool.true) (p Bool.false)))                 (instHAdd.hAdd (instHAdd.hAdd K (b s l Bool.true)) (b s l Bool.false))) →             (∀ (s l : Bool),                 instLENat.le                   (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 1 1) (instHAdd.hAdd (p Bool.true) (p Bool.false)))                     (instHAdd.hAdd (q Bool.true) (q Bool.false)))                   (instHAdd.hAdd (instHAdd.hAdd K (c s l Bool.true)) (c s l Bool.false))) →               Eq                   (instHAdd.hAdd                     (instHAdd.hAdd                       (instHAdd.hAdd (instHAdd.hAdd (p Bool.true) (p Bool.false))                         (instHAdd.hAdd (q Bool.true) (q Bool.false)))                       (instHAdd.hAdd (r Bool.true) (r Bool.false)))                     2)                   (instHMul.hMul 2 K) →                 Eq (instHMod.hMod K 2) 0",
+      "ThreeVertexLineCoverPseudolineArrangements.count_sum": "∀ {K e₁ e₂ e₃ : Nat} {p q r : Bool → Nat} {a b c : Bool → Bool → Bool → Nat},   (∀ (s t l : Bool),       instLENat.le (instHAdd.hAdd (a s l t) (b t (instBEqOfDecidableEq.beq l (s.xor t)) (s.xor t)))         (instHAdd.hAdd (r (s.xor t)) 1)) →     (∀ (s t l : Bool),         instLENat.le (instHAdd.hAdd (b s l t) (c t (instBEqOfDecidableEq.beq l (s.xor t)) (s.xor t)))           (instHAdd.hAdd (p (s.xor t)) 1)) →       (∀ (s t l : Bool),           instLENat.le (instHAdd.hAdd (c s l t) (a t (instBEqOfDecidableEq.beq l (s.xor t)) (s.xor t)))             (instHAdd.hAdd (q (s.xor t)) 1)) →         (∀ (s l : Bool),             instLENat.le               (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 1 e₁) (instHAdd.hAdd (q Bool.true) (q Bool.false)))                 (instHAdd.hAdd (r Bool.true) (r Bool.false)))               (instHAdd.hAdd (instHAdd.hAdd K (a s l Bool.true)) (a s l Bool.false))) →           (∀ (s l : Bool),               instLENat.le                 (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 1 e₂) (instHAdd.hAdd (r Bool.true) (r Bool.false)))                   (instHAdd.hAdd (p Bool.true) (p Bool.false)))                 (instHAdd.hAdd (instHAdd.hAdd K (b s l Bool.true)) (b s l Bool.false))) →             (∀ (s l : Bool),                 instLENat.le                   (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 1 e₃) (instHAdd.hAdd (p Bool.true) (p Bool.false)))                     (instHAdd.hAdd (q Bool.true) (q Bool.false)))                   (instHAdd.hAdd (instHAdd.hAdd K (c s l Bool.true)) (c s l Bool.false))) →               instLENat.le                 (instHAdd.hAdd                   (instHMul.hMul 3                     (instHAdd.hAdd                       (instHAdd.hAdd (instHAdd.hAdd (p Bool.true) (p Bool.false))                         (instHAdd.hAdd (q Bool.true) (q Bool.false)))                       (instHAdd.hAdd (r Bool.true) (r Bool.false))))                   (instHMul.hMul 2 (instHAdd.hAdd (instHAdd.hAdd e₁ e₂) e₃)))                 (instHMul.hMul 6 K)",
+      "ThreeVertexLineCoverPseudolineArrangements.crossAt_projLine": "∀ {W W' : Submodule Real ThreeVertexLineCoverPseudolineArrangements.E3},   Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2 →     Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W' x)) 2 →       ∀ {x₀ : ThreeVertexLineCoverPseudolineArrangements.S2},         SetLike.instMembership.mem W x₀.val →           SetLike.instMembership.mem W' x₀.val →             (∀ (x : ThreeVertexLineCoverPseudolineArrangements.E3),                 SetLike.instMembership.mem W x →                   SetLike.instMembership.mem W' x → Exists fun c => Eq x (instHSMul.hSMul c x₀.val)) →               ThreeVertexLineCoverPseudolineArrangements.CrossAt (ThreeVertexLineCoverPseudolineArrangements.projLine W)                 (ThreeVertexLineCoverPseudolineArrangements.projLine W')                 (ThreeVertexLineCoverPseudolineArrangements.toRP2 x₀)",
+      "ThreeVertexLineCoverPseudolineArrangements.cs": "{n : Nat} →   {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} →     ThreeVertexLineCoverPseudolineArrangements.Sides A →       ThreeVertexLineCoverPseudolineArrangements.S2 →         ThreeVertexLineCoverPseudolineArrangements.S2 →           ThreeVertexLineCoverPseudolineArrangements.S2 → Real → Finset (Fin n)",
+      "ThreeVertexLineCoverPseudolineArrangements.dir": "(w : ThreeVertexLineCoverPseudolineArrangements.E3) → Ne w 0 → ThreeVertexLineCoverPseudolineArrangements.S2",
+      "ThreeVertexLineCoverPseudolineArrangements.dir_coe": "∀ (w : ThreeVertexLineCoverPseudolineArrangements.E3) (hw : Ne w 0),   Eq (ThreeVertexLineCoverPseudolineArrangements.dir w hw).val     (instHSMul.hSMul (Real.instInv.inv ((PiLp.instNorm 2 fun x => Real).norm w)) w)",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_avoiding": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n},   Not A.IsPencil →     ∀ (q : ThreeVertexLineCoverPseudolineArrangements.RP2), Exists fun d => Not (Set.instMembership.mem (A.curve d) q)",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_basis_last": "∀ {w : ThreeVertexLineCoverPseudolineArrangements.E3},   Eq ((PiLp.instNorm 2 fun x => Real).norm w) 1 → Exists fun b => Eq (OrthonormalBasis.instFunLike.coe b 2) w",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_card_le": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n},   Not A.IsPencil →     ∀ (p : ThreeVertexLineCoverPseudolineArrangements.RP2) {L : Finset (Fin n)},       (∀ (l : Fin n), SetLike.instMembership.mem L l → Set.instMembership.mem (A.curve l) p) →         Exists fun i => instLENat.le L.card (A.vertsOn i)",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_common_direction": "∀ {W W' : Submodule Real ThreeVertexLineCoverPseudolineArrangements.E3},   Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2 →     Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W' x)) 2 →       Ne W W' →         Exists fun x₀ =>           And (SetLike.instMembership.mem W x₀.val)             (And (SetLike.instMembership.mem W' x₀.val)               (∀ (x : ThreeVertexLineCoverPseudolineArrangements.E3),                 SetLike.instMembership.mem W x →                   SetLike.instMembership.mem W' x → Exists fun c => Eq x (instHSMul.hSMul c x₀.val)))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_coordinate_triangle": "Exists fun A =>   ∀ (i : Fin 3),     Eq (A.curve i)       (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_cos_sin": "∀ {x y : Real},   Eq (instHAdd.hAdd (instHPow.hPow x 2) (instHPow.hPow y 2)) 1 →     Exists fun t => And (Eq (Real.cos t) x) (Eq (Real.sin t) y)",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_extremal": "∀ (K : Nat),   instLENat.le 2 K →     Exists fun n =>       Exists fun A =>         Exists fun S =>           And             (∀ (i : Fin n),               Exists fun W =>                 And (Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2)                   (Eq (A.curve i) (ThreeVertexLineCoverPseudolineArrangements.projLine W)))             (And (instLENat.le 3 n)               (And (Not A.IsPencil)                 (And (∀ (i : Fin n), instLENat.le (A.vertsOn i) K)                   (And (Set.instLE.le (Finset.instSetLike.coe S) A.vertexSet)                     (And (Eq S.card 3)                       (Eq (ite (Eq K 2) 3 (ite (Even K) (instHAdd.hAdd (instHMul.hMul 2 K) 1) (instHMul.hMul 2 K)))                         (A.linesMeeting S).ncard))))))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_frame": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),   instLENat.le 2 n →     ∀ (X : Fin n → ThreeVertexLineCoverPseudolineArrangements.S2),       (∀ (l : Fin n), Set.instMembership.mem (A.curve l) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (X l))) →         Nonempty (ThreeVertexLineCoverPseudolineArrangements.Frame S X)",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_grid": "∀ {K : Nat} (U D : Finset Int),   SetLike.instMembership.mem U 0 →     Eq (instHAdd.hAdd U.card 1) K →       (∀ (d : Int), SetLike.instMembership.mem D d → Or (Eq d 1) (Eq d (-1))) →         (∀ (d : Int),             SetLike.instMembership.mem D d →               ∀ (u : Int), SetLike.instMembership.mem U u → SetLike.instMembership.mem U (instHMul.hMul d u)) →           instLENat.le (instHAdd.hAdd D.card 2) K →             Exists fun n =>               Exists fun A =>                 Exists fun S =>                   And                     (∀ (i : Fin n),                       Exists fun W =>                         And (Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2)                           (Eq (A.curve i) (ThreeVertexLineCoverPseudolineArrangements.projLine W)))                     (And (instLENat.le 3 n)                       (And (Not A.IsPencil)                         (And (∀ (i : Fin n), instLENat.le (A.vertsOn i) K)                           (And (Set.instLE.le (Finset.instSetLike.coe S) A.vertexSet)                             (And (Eq S.card 3)                               (Eq (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 U.card) D.card) 1)                                 (A.linesMeeting S).ncard))))))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_line_arrangement": "∀ (n : Nat) (W : Fin n → Submodule Real ThreeVertexLineCoverPseudolineArrangements.E3),   (∀ (i : Fin n), Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem (W i) x)) 2) →     Function.Injective W →       Exists fun A => ∀ (i : Fin n), Eq (A.curve i) (ThreeVertexLineCoverPseudolineArrangements.projLine (W i))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_log": "∀ {U : Set (Prod Real Real)},   Convex Real U →     IsOpen U →       U.Nonempty →         ∀ {F : Prod Real Real → Complex},           ContinuousOn F U →             (∀ (x : Prod Real Real), Set.instMembership.mem U x → Ne (F x) 0) →               Exists fun L =>                 And (ContinuousOn L U)                   (∀ (x : Prod Real Real), Set.instMembership.mem U x → Eq (Complex.exp (L x)) (F x))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_log_punctured": "∀ {F : Prod Real Real → Complex},   Continuous F →     ∀ {a b : Real},       Real.instLT.lt 0 a →         Real.instLT.lt 0 b →           (∀ (s t : Real), Eq (F { fst := instHAdd.hAdd s a, snd := t }) (F { fst := s, snd := t })) →             (∀ (s t : Real), Eq (F { fst := s, snd := instHAdd.hAdd t b }) (F { fst := s, snd := t })) →               (∀ (s t : Real),                   Eq (F { fst := s, snd := t }) 0 →                     And (Exists fun m => Eq s (instHMul.hMul m.cast a))                       (Exists fun k => Eq t (instHMul.hMul k.cast b))) →                 Exists fun g =>                   ∀ (s t : Real),                     Real.instLT.lt (abs s) a →                       Real.instLT.lt (abs t) b →                         Ne { fst := s, snd := t } 0 →                           And (ContinuousAt g { fst := s, snd := t })                             (Eq (Complex.exp (g { fst := s, snd := t })) (F { fst := s, snd := t }))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_log_univ": "∀ {F : Prod Real Real → Complex},   Continuous F →     (∀ (x : Prod Real Real), Ne (F x) 0) →       Exists fun L => And (Continuous L) (∀ (x : Prod Real Real), Eq (Complex.exp (L x)) (F x))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_marks": "∀ {n : Nat} {X : Finset (Fin n)},   X.Nonempty →     ∀ (r : Fin n → Real),       Exists fun m =>         ∀ (l : Bool),           And (SetLike.instMembership.mem X (m l))             (∀ (x : Fin n),               SetLike.instMembership.mem X x →                 Real.instLE.le 0                   (instHMul.hMul (ThreeVertexLineCoverPseudolineArrangements.sgn l) (instHSub.hSub (r x) (r (m l)))))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_normal": "∀ {W : Submodule Real ThreeVertexLineCoverPseudolineArrangements.E3},   Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2 →     Exists fun m =>       And (Eq ((PiLp.instNorm 2 fun x => Real).norm m) 1)         (∀ (x : ThreeVertexLineCoverPseudolineArrangements.E3),           Iff (SetLike.instMembership.mem W x) (Eq ((PiLp.innerProductSpace fun x => Real).inner Real m x) 0))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_param": "∀ {Γ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},   (∀ (t : Real), Eq (Γ (instHAdd.hAdd t 1)) (instInvolutiveNegElemSphereOfNat.neg (Γ t))) →     ∀ (t : Real),       Exists fun u =>         And (Set.instMembership.mem (Set.Ico 0 1) u)           (Eq (ThreeVertexLineCoverPseudolineArrangements.toRP2 (Γ u))             (ThreeVertexLineCoverPseudolineArrangements.toRP2 (Γ t)))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_path_of_joinedIn": "∀ {X : Type} [inst : TopologicalSpace X] {s : Set X} {x y : X},   JoinedIn s x y →     Exists fun γ =>       And (Continuous γ) (And (∀ (t : Real), Set.instMembership.mem s (γ t)) (And (Eq (γ 0) x) (Eq (γ 1) y)))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_planar_chart": "∀ (N : ThreeVertexLineCoverPseudolineArrangements.S2),   Exists fun F => And (Eq F.source (Set.instCompl.compl (Set.instSingletonSet.singleton N))) (Eq F.target Set.univ)",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_plane": "∀ (a b c : Real),   Not (And (Eq a 0) (And (Eq b 0) (Eq c 0))) →     Exists fun W =>       And (Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2)         (∀ (x : ThreeVertexLineCoverPseudolineArrangements.E3),           Iff (SetLike.instMembership.mem W x)             (Eq               (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul a (x.ofLp 0)) (instHMul.hMul b (x.ofLp 1)))                 (instHMul.hMul c (x.ofLp 2)))               0))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_plane_basis": "∀ {W : Submodule Real ThreeVertexLineCoverPseudolineArrangements.E3},   Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2 →     Exists fun u =>       Exists fun v =>         And (SetLike.instMembership.mem W u)           (And (SetLike.instMembership.mem W v)             (And (Eq ((PiLp.instNorm 2 fun x => Real).norm u) 1)               (And (Eq ((PiLp.instNorm 2 fun x => Real).norm v) 1)                 (And (Eq ((PiLp.innerProductSpace fun x => Real).inner Real u v) 0)                   (∀ (x : ThreeVertexLineCoverPseudolineArrangements.E3),                     SetLike.instMembership.mem W x →                       Eq x                         (instHAdd.hAdd (instHSMul.hSMul ((PiLp.innerProductSpace fun x => Real).inner Real u x) u)                           (instHSMul.hSMul ((PiLp.innerProductSpace fun x => Real).inner Real v x) v)))))))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_ranks": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),   instLENat.le 2 n →     Not A.IsPencil →       ∀ {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2} {a₀ b₀ c₀ : Fin n},         ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a₀ →           ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b₀ →             ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c₀ →               Exists fun r₁ =>                 Exists fun r₂ =>                   Exists fun r₃ =>                     And (ThreeVertexLineCoverPseudolineArrangements.RankProp S P Q R r₁ r₂)                       (And (ThreeVertexLineCoverPseudolineArrangements.RankProp S Q R P r₂ r₃)                         (ThreeVertexLineCoverPseudolineArrangements.RankProp S R P Q r₃ r₁))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_sgn": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A) {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2}   {a : Fin n},   ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →     Exists fun s => Eq (S.sg Q R a) (ThreeVertexLineCoverPseudolineArrangements.sgn s)",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_side": "∀ {L : Set ThreeVertexLineCoverPseudolineArrangements.RP2},   IsConnected (Set.instCompl.compl L) →     ∀ {Γ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},       Continuous Γ →         (∀ (t : Real), Eq (Γ (instHAdd.hAdd t 1)) (instInvolutiveNegElemSphereOfNat.neg (Γ t))) →           (∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),               Iff (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 x))                 (Set.instMembership.mem (Set.range Γ) x)) →             Exists fun s =>               And                 (∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),                   Eq (s (instInvolutiveNegElemSphereOfNat.neg x)) (Real.instNeg.neg (s x)))                 (And                   (∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),                     Not (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 x)) →                       Eq (instHMul.hMul (s x) (s x)) 1)                   (∀ (x y : ThreeVertexLineCoverPseudolineArrangements.S2),                     JoinedIn                         (Set.ofPred fun z =>                           Not (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 z)))                         x y →                       Eq (s x) (s y)))",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_two_points_RP2": "Exists fun p => Exists fun q => Ne p q",
+      "ThreeVertexLineCoverPseudolineArrangements.ext_coords": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   {x y : ThreeVertexLineCoverPseudolineArrangements.E3},   (∀ (i : Fin 3),       Eq ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b i) x)         ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b i) y)) →     Eq x y",
+      "ThreeVertexLineCoverPseudolineArrangements.finrank_E3": "Eq (Module.finrank Real ThreeVertexLineCoverPseudolineArrangements.E3) 3",
+      "ThreeVertexLineCoverPseudolineArrangements.finrank_E3_ne_two": "Ne (Module.finrank Real ThreeVertexLineCoverPseudolineArrangements.E3) 2",
+      "ThreeVertexLineCoverPseudolineArrangements.height_pos": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   {y : ThreeVertexLineCoverPseudolineArrangements.E3},   Ne y 0 →     (∀ (c : Real),         Real.instLT.lt 0 c →           Ne (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg (OrthonormalBasis.instFunLike.coe b 2))             (instHSMul.hSMul c y)) →       Real.instLT.lt 0         (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm y)           ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) y))",
+      "ThreeVertexLineCoverPseudolineArrangements.horiz": "OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3 →   ThreeVertexLineCoverPseudolineArrangements.E3 → Complex",
+      "ThreeVertexLineCoverPseudolineArrangements.horiz_ext": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   {x y : ThreeVertexLineCoverPseudolineArrangements.E3} {c : Real},   Eq (ThreeVertexLineCoverPseudolineArrangements.horiz b x)       (instHMul.hMul (Complex.ofReal c) (ThreeVertexLineCoverPseudolineArrangements.horiz b y)) →     Eq ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) x)         (instHMul.hMul c ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) y)) →       Eq x (instHSMul.hSMul c y)",
+      "ThreeVertexLineCoverPseudolineArrangements.horiz_mul_conj": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   (x : ThreeVertexLineCoverPseudolineArrangements.E3),   Eq     (instHMul.hMul (ThreeVertexLineCoverPseudolineArrangements.horiz b x)       (RingHom.instFunLike.coe (starRingEnd Complex) (ThreeVertexLineCoverPseudolineArrangements.horiz b x)))     (instHMul.hMul       (Complex.ofReal         (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm x)           ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) x)))       (Complex.ofReal         (instHSub.hSub ((PiLp.instNorm 2 fun x => Real).norm x)           ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) x))))",
+      "ThreeVertexLineCoverPseudolineArrangements.horiz_neg": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   (x : ThreeVertexLineCoverPseudolineArrangements.E3),   Eq (ThreeVertexLineCoverPseudolineArrangements.horiz b (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg x))     (Complex.instNeg.neg (ThreeVertexLineCoverPseudolineArrangements.horiz b x))",
+      "ThreeVertexLineCoverPseudolineArrangements.horiz_two": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3),   Eq (ThreeVertexLineCoverPseudolineArrangements.horiz b (OrthonormalBasis.instFunLike.coe b 2)) 0",
+      "ThreeVertexLineCoverPseudolineArrangements.inner_eq_coords": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   (v w : ThreeVertexLineCoverPseudolineArrangements.E3),   Eq ((PiLp.innerProductSpace fun x => Real).inner Real v w)     (instHAdd.hAdd       (instHAdd.hAdd         (instHMul.hMul ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 0) v)           ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 0) w))         (instHMul.hMul ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 1) v)           ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 1) w)))       (instHMul.hMul ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) v)         ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) w)))",
+      "ThreeVertexLineCoverPseudolineArrangements.isConnected_compl_projLine": "∀ {W : Submodule Real ThreeVertexLineCoverPseudolineArrangements.E3},   Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2 →     IsConnected (Set.instCompl.compl (ThreeVertexLineCoverPseudolineArrangements.projLine W))",
+      "ThreeVertexLineCoverPseudolineArrangements.isCoveringMap_toRP2": "IsCoveringMap ThreeVertexLineCoverPseudolineArrangements.toRP2",
+      "ThreeVertexLineCoverPseudolineArrangements.isPseudoline_projLine": "∀ {W : Submodule Real ThreeVertexLineCoverPseudolineArrangements.E3},   Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2 →     ThreeVertexLineCoverPseudolineArrangements.IsPseudoline (ThreeVertexLineCoverPseudolineArrangements.projLine W)",
+      "ThreeVertexLineCoverPseudolineArrangements.isQuotientMap_toRP2": "Topology.IsQuotientMap ThreeVertexLineCoverPseudolineArrangements.toRP2",
+      "ThreeVertexLineCoverPseudolineArrangements.isSimpleClosedCurve_projLine": "∀ {W : Submodule Real ThreeVertexLineCoverPseudolineArrangements.E3},   Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2 →     ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve       (ThreeVertexLineCoverPseudolineArrangements.projLine W)",
+      "ThreeVertexLineCoverPseudolineArrangements.joinedIn_neg_S2": "∀ {L : Set ThreeVertexLineCoverPseudolineArrangements.RP2} {x y : ThreeVertexLineCoverPseudolineArrangements.S2},   JoinedIn (Set.ofPred fun z => Not (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 z))) x       y →     JoinedIn (Set.ofPred fun z => Not (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 z)))       (instInvolutiveNegElemSphereOfNat.neg x) (instInvolutiveNegElemSphereOfNat.neg y)",
+      "ThreeVertexLineCoverPseudolineArrangements.joinedIn_segment": "∀ {U : Set ThreeVertexLineCoverPseudolineArrangements.S2} {Γ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},   Continuous Γ →     ∀ {u v : Real},       Real.instLE.le u v →         (∀ (t : Real), Set.instMembership.mem (Set.Icc u v) t → Set.instMembership.mem U (Γ t)) → JoinedIn U (Γ u) (Γ v)",
+      "ThreeVertexLineCoverPseudolineArrangements.joined_or": "∀ {L : Set ThreeVertexLineCoverPseudolineArrangements.RP2},   IsConnected (Set.instCompl.compl L) →     ∀ {Γ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},       Continuous Γ →         (∀ (t : Real), Eq (Γ (instHAdd.hAdd t 1)) (instInvolutiveNegElemSphereOfNat.neg (Γ t))) →           (∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),               Iff (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 x))                 (Set.instMembership.mem (Set.range Γ) x)) →             ∀ {x₀ x : ThreeVertexLineCoverPseudolineArrangements.S2},               Not (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 x₀)) →                 Not (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 x)) →                   Or                     (JoinedIn                       (Set.ofPred fun z =>                         Not (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 z)))                       x₀ x)                     (JoinedIn                       (Set.ofPred fun z =>                         Not (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 z)))                       (instInvolutiveNegElemSphereOfNat.neg x₀) x)",
+      "ThreeVertexLineCoverPseudolineArrangements.le_three": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n},   Not A.IsPencil → (∀ (i : Fin n), instLENat.le (A.vertsOn i) 2) → instLENat.le n 3",
+      "ThreeVertexLineCoverPseudolineArrangements.mem_both": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2} {a : Fin n},   Iff (SetLike.instMembership.mem (ThreeVertexLineCoverPseudolineArrangements.both A P Q R) a)     (And (Set.instMembership.mem (A.curve a) (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q))       (And (Set.instMembership.mem (A.curve a) (ThreeVertexLineCoverPseudolineArrangements.toRP2 R))         (Not (Set.instMembership.mem (A.curve a) (ThreeVertexLineCoverPseudolineArrangements.toRP2 P)))))",
+      "ThreeVertexLineCoverPseudolineArrangements.mem_cl": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2} {a : Fin n},   Iff (SetLike.instMembership.mem (ThreeVertexLineCoverPseudolineArrangements.cl A P Q R) a)     (ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a)",
+      "ThreeVertexLineCoverPseudolineArrangements.mem_cs": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {S : ThreeVertexLineCoverPseudolineArrangements.Sides A} {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2}   {s : Real} {a : Fin n},   Iff (SetLike.instMembership.mem (ThreeVertexLineCoverPseudolineArrangements.cs S P Q R s) a)     (And (ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a) (Eq (S.sg Q R a) s))",
+      "ThreeVertexLineCoverPseudolineArrangements.mul_windFn": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   (y₀ x y : ThreeVertexLineCoverPseudolineArrangements.E3),   Eq     (instHMul.hMul       (Complex.ofReal         (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm x)           ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) x)))       (ThreeVertexLineCoverPseudolineArrangements.windFn b y₀ x y))     (instHMul.hMul       (instHSub.hSub         (instHMul.hMul (ThreeVertexLineCoverPseudolineArrangements.horiz b y)           (Complex.ofReal             (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm x)               ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) x))))         (instHMul.hMul           (Complex.ofReal             (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm y)               ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) y)))           (ThreeVertexLineCoverPseudolineArrangements.horiz b x)))       (RingHom.instFunLike.coe (starRingEnd Complex)         (instHSub.hSub           (instHMul.hMul (ThreeVertexLineCoverPseudolineArrangements.horiz b y₀)             (Complex.ofReal               (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm x)                 ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) x))))           (instHMul.hMul             (Complex.ofReal               (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm y₀)                 ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) y₀)))             (ThreeVertexLineCoverPseudolineArrangements.horiz b x)))))",
+      "ThreeVertexLineCoverPseudolineArrangements.no_closed_lift": "∀ {L L' : Set ThreeVertexLineCoverPseudolineArrangements.RP2}   {Γ Δ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},   ThreeVertexLineCoverPseudolineArrangements.IsLift L Γ →     ThreeVertexLineCoverPseudolineArrangements.IsLift L' Δ →       (∀ (s : Real), Eq (Γ (instHAdd.hAdd s 1)) (Γ s)) →         ∀ {b : Real},           Real.instLE.le 1 b →             (∀ (t : Real), Eq (Δ (instHAdd.hAdd t b)) (Δ t)) →               Eq (Δ 0) (Γ 0) →                 (∀ (s t : Real),                     Eq (Γ s) (Δ t) →                       And (Exists fun m => Eq s m.cast) (Exists fun k => Eq t (instHMul.hMul k.cast b))) →                   ∀ (E : OpenPartialHomeomorph ThreeVertexLineCoverPseudolineArrangements.S2 (Prod Real Real)),                     Set.instMembership.mem E.source (Γ 0) →                       Eq (E.toFun' (Γ 0)) 0 →                         (∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),                             Set.instMembership.mem E.source x →                               And                                 (Iff (Set.instMembership.mem L (ThreeVertexLineCoverPseudolineArrangements.toRP2 x))                                   (Eq (E.toFun' x).snd 0))                                 (Iff (Set.instMembership.mem L' (ThreeVertexLineCoverPseudolineArrangements.toRP2 x))                                   (Eq (E.toFun' x).fst 0))) →                           False",
+      "ThreeVertexLineCoverPseudolineArrangements.no_path": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   {Q γ : Real → ThreeVertexLineCoverPseudolineArrangements.E3},   Continuous Q →     (∀ (t : Real), Eq (Q (instHAdd.hAdd t 1)) (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg (Q t))) →       Continuous γ →         (∀ (s : Real), Set.instMembership.mem (ThreeVertexLineCoverPseudolineArrangements.OffCone Q) (γ s)) →           Eq (γ 0) (OrthonormalBasis.instFunLike.coe b 2) →             Eq (γ 1) (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg (OrthonormalBasis.instFunLike.coe b 2)) →               (∀ (t : Real),                   Real.instLT.lt 0                     (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm (Q t))                       ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2)                         (Q t)))) →                 False",
+      "ThreeVertexLineCoverPseudolineArrangements.no_single_crossing": "∀ {G D : Real → Complex},   Continuous G →     Continuous D →       ∀ {a b : Real},         Real.instLT.lt 0 a →           Real.instLT.lt 0 b →             (∀ (s : Real), Eq (G (instHAdd.hAdd s a)) (G s)) →               (∀ (t : Real), Eq (D (instHAdd.hAdd t b)) (D t)) →                 (∀ (s t : Real),                     Eq (G s) (D t) →                       And (Exists fun m => Eq s (instHMul.hMul m.cast a))                         (Exists fun k => Eq t (instHMul.hMul k.cast b))) →                   ∀ (H : OpenPartialHomeomorph Complex (Prod Real Real)) {q : Complex},                     Set.instMembership.mem H.source q →                       Eq (H.toFun' q) 0 →                         Eq (G 0) q →                           Eq (D 0) q →                             ∀ {U : Set Complex},                               Filter.instMembership.mem (nhds q) U →                                 ∀ {τ τ' : Complex → Real},                                   ContinuousOn τ                                       (Set.ofPred fun z => And (Set.instMembership.mem U z) (Eq (H.toFun' z).snd 0)) →                                     (∀ (z : Complex),                                         Set.instMembership.mem U z →                                           Eq (H.toFun' z).snd 0 → And (Eq (G (τ z)) z) (Real.instLT.lt (abs (τ z)) a)) →                                       ContinuousOn τ'                                           (Set.ofPred fun z =>                                             And (Set.instMembership.mem U z) (Eq (H.toFun' z).fst 0)) →                                         (∀ (z : Complex),                                             Set.instMembership.mem U z →                                               Eq (H.toFun' z).fst 0 →                                                 And (Eq (D (τ' z)) z) (Real.instLT.lt (abs (τ' z)) b)) →                                           False",
+      "ThreeVertexLineCoverPseudolineArrangements.no_winding": "∀ {F : Prod Real Real → Complex},   Continuous F →     (∀ (e : Prod Real Real), Ne (F e) 0) →       ∀ {k : Real} {g : Real → Real},         (∀ (t : Real), Real.instLT.lt 0 (g t)) →           Continuous g →             Eq (g (instHAdd.hAdd (instHAdd.hAdd 0 k) k)) (g 0) →               (∀ (s : Real),                   Eq (F { fst := s, snd := instHAdd.hAdd (instHAdd.hAdd 0 k) k }) (F { fst := s, snd := 0 })) →                 (∀ (t : Real), Eq (F { fst := 1, snd := t }) (Complex.ofReal (g t))) →                   (∀ (t : Real),                       Eq (F { fst := 0, snd := instHAdd.hAdd t k }) (Complex.instNeg.neg (F { fst := 0, snd := t }))) →                     False",
+      "ThreeVertexLineCoverPseudolineArrangements.norm_S2": "∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2), Eq ((PiLp.instNorm 2 fun x => Real).norm x.val) 1",
+      "ThreeVertexLineCoverPseudolineArrangements.norm_cos_sin": "∀ {u v : ThreeVertexLineCoverPseudolineArrangements.E3},   Eq ((PiLp.instNorm 2 fun x => Real).norm u) 1 →     Eq ((PiLp.instNorm 2 fun x => Real).norm v) 1 →       Eq ((PiLp.innerProductSpace fun x => Real).inner Real u v) 0 →         ∀ (t : Real),           Eq             ((PiLp.instNorm 2 fun x => Real).norm               (instHAdd.hAdd (instHSMul.hSMul (Real.cos t) u) (instHSMul.hSMul (Real.sin t) v)))             1",
+      "ThreeVertexLineCoverPseudolineArrangements.norm_sq_coords": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   (x : ThreeVertexLineCoverPseudolineArrangements.E3),   Eq (instHPow.hPow ((PiLp.instNorm 2 fun x => Real).norm x) 2)     (instHAdd.hAdd       (instHAdd.hAdd         (instHPow.hPow ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 0) x) 2)         (instHPow.hPow ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 1) x) 2))       (instHPow.hPow ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) x) 2))",
+      "ThreeVertexLineCoverPseudolineArrangements.notMem_vertexSet": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),       Ne (x.val.ofLp 1) 0 →         Ne (x.val.ofLp 2) 0 →           Not (Set.instMembership.mem A.vertexSet (ThreeVertexLineCoverPseudolineArrangements.toRP2 x))",
+      "ThreeVertexLineCoverPseudolineArrangements.not_crossAt_self": "∀ (L : Set ThreeVertexLineCoverPseudolineArrangements.RP2) (p : ThreeVertexLineCoverPseudolineArrangements.RP2),   Not (ThreeVertexLineCoverPseudolineArrangements.CrossAt L L p)",
+      "ThreeVertexLineCoverPseudolineArrangements.not_joinedIn_neg": "∀ {Γ : Real → ThreeVertexLineCoverPseudolineArrangements.S2},   Continuous Γ →     (∀ (t : Real), Eq (Γ (instHAdd.hAdd t 1)) (instInvolutiveNegElemSphereOfNat.neg (Γ t))) →       ∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),         Not (JoinedIn (Set.instCompl.compl (Set.range Γ)) x (instInvolutiveNegElemSphereOfNat.neg x))",
+      "ThreeVertexLineCoverPseudolineArrangements.not_sameOrAntipodal_basisPt": "Not   (ThreeVertexLineCoverPseudolineArrangements.SameOrAntipodal (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)     (ThreeVertexLineCoverPseudolineArrangements.basisPt 1))",
+      "ThreeVertexLineCoverPseudolineArrangements.one_sided": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),   instLENat.le 2 n →     Not A.IsPencil →       ∀ {K : Nat},         (∀ (i : Fin n), instLENat.le (A.vertsOn i) K) →           ∀ {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},             Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 P)                 (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q) →               Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 R)                   (ThreeVertexLineCoverPseudolineArrangements.toRP2 P) →                 Set.instMembership.mem A.vertexSet (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q) →                   Set.instMembership.mem A.vertexSet (ThreeVertexLineCoverPseudolineArrangements.toRP2 R) →                     ∀ {r r' : Fin n → Real},                       ThreeVertexLineCoverPseudolineArrangements.RankProp S Q R P r r' →                         ∀ {t u : Bool},                           Eq                               (ThreeVertexLineCoverPseudolineArrangements.cs S P Q R                                 (ThreeVertexLineCoverPseudolineArrangements.sgn (t.xor u).not))                               Finset.instEmptyCollection.emptyCollection →                             (ThreeVertexLineCoverPseudolineArrangements.cs S Q R P                                   (ThreeVertexLineCoverPseudolineArrangements.sgn t)).Nonempty →                               (ThreeVertexLineCoverPseudolineArrangements.cs S R P Q                                     (ThreeVertexLineCoverPseudolineArrangements.sgn u)).Nonempty →                                 instLENat.le                                   (instHAdd.hAdd                                     (instHAdd.hAdd                                       (instHAdd.hAdd                                         (instHAdd.hAdd                                           (instHAdd.hAdd 1                                             (ThreeVertexLineCoverPseudolineArrangements.both A Q R P).card)                                           (ThreeVertexLineCoverPseudolineArrangements.both A R P Q).card)                                         (ThreeVertexLineCoverPseudolineArrangements.cl A P Q R).card)                                       (ThreeVertexLineCoverPseudolineArrangements.cl A Q R P).card)                                     (ThreeVertexLineCoverPseudolineArrangements.cl A R P Q).card)                                   (instHMul.hMul 2 K)",
+      "ThreeVertexLineCoverPseudolineArrangements.only_iff": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2} {a : Fin n},   Iff (ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a)     (And (Set.instMembership.mem (A.curve a) (ThreeVertexLineCoverPseudolineArrangements.toRP2 P))       (And (Not (Set.instMembership.mem (A.curve a) (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q)))         (Not (Set.instMembership.mem (A.curve a) (ThreeVertexLineCoverPseudolineArrangements.toRP2 R)))))",
+      "ThreeVertexLineCoverPseudolineArrangements.pair_le": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),   instLENat.le 2 n →     Not A.IsPencil →       ∀ {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2} {r r' : Fin n → Real},         ThreeVertexLineCoverPseudolineArrangements.RankProp S P Q R r r' →           ∀ {s t u : Real},             Eq (instHMul.hMul (instHMul.hMul s t) u) (-1) →               ∀ {a b : Fin n},                 SetLike.instMembership.mem (ThreeVertexLineCoverPseudolineArrangements.cs S P Q R s) a →                   SetLike.instMembership.mem (ThreeVertexLineCoverPseudolineArrangements.cs S Q R P t) b →                     (∀ (a' : Fin n),                         SetLike.instMembership.mem (ThreeVertexLineCoverPseudolineArrangements.cs S P Q R s) a' →                           ∀ (b' : Fin n),                             SetLike.instMembership.mem (ThreeVertexLineCoverPseudolineArrangements.cs S Q R P t) b' →                               Real.instLE.le 0                                 (instHMul.hMul (instHSub.hSub (r a') (r a))                                   (instHMul.hMul u (instHSub.hSub (r' b') (r' b))))) →                       instLENat.le                         (instHAdd.hAdd (ThreeVertexLineCoverPseudolineArrangements.tn S P Q R a t)                           (ThreeVertexLineCoverPseudolineArrangements.tn S Q R P b u))                         (instHAdd.hAdd (ThreeVertexLineCoverPseudolineArrangements.cs S R P Q u).card 1)",
+      "ThreeVertexLineCoverPseudolineArrangements.pair_marks": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),   instLENat.le 2 n →     Not A.IsPencil →       ∀ {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2} {r r' : Fin n → Real},         ThreeVertexLineCoverPseudolineArrangements.RankProp S P Q R r r' →           ∀ {s t : Bool} {m m' : Bool → Fin n},             (∀ (l : Bool),                 And                   (SetLike.instMembership.mem                     (ThreeVertexLineCoverPseudolineArrangements.cs S P Q R                       (ThreeVertexLineCoverPseudolineArrangements.sgn s))                     (m l))                   (∀ (x : Fin n),                     SetLike.instMembership.mem                         (ThreeVertexLineCoverPseudolineArrangements.cs S P Q R                           (ThreeVertexLineCoverPseudolineArrangements.sgn s))                         x →                       Real.instLE.le 0                         (instHMul.hMul (ThreeVertexLineCoverPseudolineArrangements.sgn l)                           (instHSub.hSub (r x) (r (m l)))))) →               (∀ (l : Bool),                   And                     (SetLike.instMembership.mem                       (ThreeVertexLineCoverPseudolineArrangements.cs S Q R P                         (ThreeVertexLineCoverPseudolineArrangements.sgn t))                       (m' l))                     (∀ (x : Fin n),                       SetLike.instMembership.mem                           (ThreeVertexLineCoverPseudolineArrangements.cs S Q R P                             (ThreeVertexLineCoverPseudolineArrangements.sgn t))                           x →                         Real.instLE.le 0                           (instHMul.hMul (ThreeVertexLineCoverPseudolineArrangements.sgn l)                             (instHSub.hSub (r' x) (r' (m' l)))))) →                 ∀ (l : Bool),                   instLENat.le                     (instHAdd.hAdd                       (ThreeVertexLineCoverPseudolineArrangements.tn S P Q R (m l)                         (ThreeVertexLineCoverPseudolineArrangements.sgn t))                       (ThreeVertexLineCoverPseudolineArrangements.tn S Q R P (m' (instBEqOfDecidableEq.beq l (s.xor t)))                         (ThreeVertexLineCoverPseudolineArrangements.sgn (s.xor t))))                     (instHAdd.hAdd                       (ThreeVertexLineCoverPseudolineArrangements.cs S R P Q                           (ThreeVertexLineCoverPseudolineArrangements.sgn (s.xor t))).card                       1)",
+      "ThreeVertexLineCoverPseudolineArrangements.point_not_isSimpleClosedCurve": "∀ (p : ThreeVertexLineCoverPseudolineArrangements.RP2),   Not (ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve (Set.instSingletonSet.singleton p))",
+      "ThreeVertexLineCoverPseudolineArrangements.projLine": "Submodule Real ThreeVertexLineCoverPseudolineArrangements.E3 → Set ThreeVertexLineCoverPseudolineArrangements.RP2",
+      "ThreeVertexLineCoverPseudolineArrangements.projLine_injective": "∀ {W W' : Submodule Real ThreeVertexLineCoverPseudolineArrangements.E3},   Eq (ThreeVertexLineCoverPseudolineArrangements.projLine W) (ThreeVertexLineCoverPseudolineArrangements.projLine W') →     Eq W W'",
+      "ThreeVertexLineCoverPseudolineArrangements.repeated_line_not_arrangement": "∀ (L : Set ThreeVertexLineCoverPseudolineArrangements.RP2), Not (Exists fun A => ∀ (i : Fin 2), Eq (A.curve i) L)",
+      "ThreeVertexLineCoverPseudolineArrangements.sameOrAntipodal_equivalence": "Equivalence ThreeVertexLineCoverPseudolineArrangements.SameOrAntipodal",
+      "ThreeVertexLineCoverPseudolineArrangements.sameOrAntipodal_neg": "ThreeVertexLineCoverPseudolineArrangements.SameOrAntipodal (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)   (instInvolutiveNegElemSphereOfNat.neg (ThreeVertexLineCoverPseudolineArrangements.basisPt 0))",
+      "ThreeVertexLineCoverPseudolineArrangements.sg_eq_of_conc": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),   instLENat.le 2 n →     Not A.IsPencil →       ∀ {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2} {s t u : Real},         Eq (instHMul.hMul (instHMul.hMul s t) u) (-1) →           ∀ {a b c : Fin n},             ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →               ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →                 ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c →                   ThreeVertexLineCoverPseudolineArrangements.Conc A a b c →                     Eq (S.sg Q R a) s → Eq (S.sg R P b) t → Eq (S.sg P Q c) u",
+      "ThreeVertexLineCoverPseudolineArrangements.sg_eq_or": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A) {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2}   {a : Fin n}, ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a → Or (Eq (S.sg Q R a) 1) (Eq (S.sg Q R a) (-1))",
+      "ThreeVertexLineCoverPseudolineArrangements.sgn": "Bool → Real",
+      "ThreeVertexLineCoverPseudolineArrangements.sgn_beq": "∀ (l u : Bool),   Eq (ThreeVertexLineCoverPseudolineArrangements.sgn (instBEqOfDecidableEq.beq l u))     (instHMul.hMul (ThreeVertexLineCoverPseudolineArrangements.sgn l)       (ThreeVertexLineCoverPseudolineArrangements.sgn u))",
+      "ThreeVertexLineCoverPseudolineArrangements.sgn_mul": "∀ (s t : Bool),   Eq     (instHMul.hMul       (instHMul.hMul (ThreeVertexLineCoverPseudolineArrangements.sgn s)         (ThreeVertexLineCoverPseudolineArrangements.sgn t))       (ThreeVertexLineCoverPseudolineArrangements.sgn (s.xor t)))     (-1)",
+      "ThreeVertexLineCoverPseudolineArrangements.sgn_not": "∀ (s : Bool),   Eq (ThreeVertexLineCoverPseudolineArrangements.sgn s.not)     (Real.instNeg.neg (ThreeVertexLineCoverPseudolineArrangements.sgn s))",
+      "ThreeVertexLineCoverPseudolineArrangements.sgn_sq": "∀ (s : Bool),   Eq     (instHMul.hMul (ThreeVertexLineCoverPseudolineArrangements.sgn s)       (ThreeVertexLineCoverPseudolineArrangements.sgn s))     1",
+      "ThreeVertexLineCoverPseudolineArrangements.signAction": "MulAction (Units Int) ThreeVertexLineCoverPseudolineArrangements.S2",
+      "ThreeVertexLineCoverPseudolineArrangements.sign_mul_of_concurrent": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),   instLENat.le 2 n →     Not A.IsPencil →       ∀ {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2} {a b c : Fin n},         ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →           ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →             ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c →               ThreeVertexLineCoverPseudolineArrangements.Conc A a b c →                 Eq (instHMul.hMul (instHMul.hMul (S.sg Q R a) (S.sg R P b)) (S.sg P Q c)) (-1)",
+      "ThreeVertexLineCoverPseudolineArrangements.small_circle_isSimpleClosedCurve": "ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve   (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp 0) (3 / 5)))",
+      "ThreeVertexLineCoverPseudolineArrangements.small_circle_not_isPseudoline": "Not   (ThreeVertexLineCoverPseudolineArrangements.IsPseudoline     (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp 0) (3 / 5))))",
+      "ThreeVertexLineCoverPseudolineArrangements.stereo_inj": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   {x y : ThreeVertexLineCoverPseudolineArrangements.E3},   Real.instLT.lt 0       (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm x)         ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) x)) →     Real.instLT.lt 0         (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm y)           ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) y)) →       Eq           (instHSub.hSub             (instHMul.hMul (ThreeVertexLineCoverPseudolineArrangements.horiz b y)               (Complex.ofReal                 (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm x)                   ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) x))))             (instHMul.hMul               (Complex.ofReal                 (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm y)                   ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) y)))               (ThreeVertexLineCoverPseudolineArrangements.horiz b x)))           0 →         Exists fun c => And (Real.instLT.lt 0 c) (Eq x (instHSMul.hSMul c y))",
+      "ThreeVertexLineCoverPseudolineArrangements.sub_const_of_exp_eq": "∀ {X : Type u_1} [inst : TopologicalSpace X] {S : Set X},   IsPreconnected S →     ∀ {f g : X → Complex},       ContinuousOn f S →         ContinuousOn g S →           (∀ (x : X), Set.instMembership.mem S x → Eq (Complex.exp (f x)) (Complex.exp (g x))) →             ∀ {x y : X},               Set.instMembership.mem S x →                 Set.instMembership.mem S y → Eq (instHSub.hSub (f x) (g x)) (instHSub.hSub (f y) (g y))",
+      "ThreeVertexLineCoverPseudolineArrangements.sum_sgn": "∀ (f : Real → Nat) (u : Bool),   Eq (instHAdd.hAdd (f 1) (f (-1)))     (instHAdd.hAdd (f (ThreeVertexLineCoverPseudolineArrangements.sgn u))       (f (ThreeVertexLineCoverPseudolineArrangements.sgn u.not)))",
+      "ThreeVertexLineCoverPseudolineArrangements.three_le_of_not_isPencil": "∀ {n : Nat} (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n), Not A.IsPencil → instLENat.le 3 n",
+      "ThreeVertexLineCoverPseudolineArrangements.through": "{n : Nat} →   ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n →     ThreeVertexLineCoverPseudolineArrangements.S2 →       ThreeVertexLineCoverPseudolineArrangements.S2 → ThreeVertexLineCoverPseudolineArrangements.S2 → Finset (Fin n)",
+      "ThreeVertexLineCoverPseudolineArrangements.through_eq_empty": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A),   instLENat.le 2 n →     ∀ {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},       Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 P) (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q) →         Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 R) (ThreeVertexLineCoverPseudolineArrangements.toRP2 P) →           (∀ (s : Bool),               (ThreeVertexLineCoverPseudolineArrangements.cs S P Q R                   (ThreeVertexLineCoverPseudolineArrangements.sgn s)).Nonempty) →             Eq (ThreeVertexLineCoverPseudolineArrangements.through A P Q R) Finset.instEmptyCollection.emptyCollection",
+      "ThreeVertexLineCoverPseudolineArrangements.through_rotate": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (P Q R : ThreeVertexLineCoverPseudolineArrangements.S2),   Eq (ThreeVertexLineCoverPseudolineArrangements.through A Q R P)     (ThreeVertexLineCoverPseudolineArrangements.through A P Q R)",
+      "ThreeVertexLineCoverPseudolineArrangements.tn": "{n : Nat} →   {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} →     ThreeVertexLineCoverPseudolineArrangements.Sides A →       ThreeVertexLineCoverPseudolineArrangements.S2 →         ThreeVertexLineCoverPseudolineArrangements.S2 →           ThreeVertexLineCoverPseudolineArrangements.S2 → Fin n → Real → Nat",
+      "ThreeVertexLineCoverPseudolineArrangements.tn_eq_zero": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A) {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2}   {a : Fin n},   (∀ (b c : Fin n),       ThreeVertexLineCoverPseudolineArrangements.Only A Q R P b →         ThreeVertexLineCoverPseudolineArrangements.Only A R P Q c →           Not (ThreeVertexLineCoverPseudolineArrangements.Conc A a b c)) →     ∀ (s : Real), Eq (ThreeVertexLineCoverPseudolineArrangements.tn S P Q R a s) 0",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2": "ThreeVertexLineCoverPseudolineArrangements.S2 → ThreeVertexLineCoverPseudolineArrangements.RP2",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2_antipodal": "Eq   (ThreeVertexLineCoverPseudolineArrangements.toRP2     (instInvolutiveNegElemSphereOfNat.neg (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)))   (ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0))",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2_basisPt_injective": "Function.Injective fun k =>   ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt k)",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2_basisPt_ne": "Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0))   (ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 1))",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2_eq_iff": "∀ {x y : ThreeVertexLineCoverPseudolineArrangements.S2},   Iff (Eq (ThreeVertexLineCoverPseudolineArrangements.toRP2 x) (ThreeVertexLineCoverPseudolineArrangements.toRP2 y))     (Or (Eq x y) (Eq x (instInvolutiveNegElemSphereOfNat.neg y)))",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2_eq_of_smul": "∀ {x y : ThreeVertexLineCoverPseudolineArrangements.S2} {c : Real},   Eq x.val (instHSMul.hSMul c y.val) →     Eq (ThreeVertexLineCoverPseudolineArrangements.toRP2 x) (ThreeVertexLineCoverPseudolineArrangements.toRP2 y)",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2_mem_projLine": "∀ {W : Submodule Real ThreeVertexLineCoverPseudolineArrangements.E3}   {x : ThreeVertexLineCoverPseudolineArrangements.S2},   Iff     (Set.instMembership.mem (ThreeVertexLineCoverPseudolineArrangements.projLine W)       (ThreeVertexLineCoverPseudolineArrangements.toRP2 x))     (SetLike.instMembership.mem W x.val)",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2_neg": "∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2),   Eq (ThreeVertexLineCoverPseudolineArrangements.toRP2 (instInvolutiveNegElemSphereOfNat.neg x))     (ThreeVertexLineCoverPseudolineArrangements.toRP2 x)",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2_surjective": "Function.Surjective ThreeVertexLineCoverPseudolineArrangements.toRP2",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_attains_three": "Exists fun n =>   Exists fun A =>     Exists fun S =>       And         (∀ (i : Fin n),           Exists fun W =>             And (Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem W x)) 2)               (Eq (A.curve i) (ThreeVertexLineCoverPseudolineArrangements.projLine W)))         (And (instLENat.le 3 n)           (And (Not A.IsPencil)             (And (∀ (i : Fin n), instLENat.le (A.vertsOn i) 2)               (And (Set.instLE.le (Finset.instSetLike.coe S) A.vertexSet)                 (And (Eq S.card 3) (Eq 3 (A.linesMeeting S).ncard))))))",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_linesMeeting": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     Eq (A.linesMeeting ThreeVertexLineCoverPseudolineArrangements.corners) Set.univ",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_linesMeeting_ncard": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     Eq (A.linesMeeting ThreeVertexLineCoverPseudolineArrangements.corners).ncard 3",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_not_isPencil": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     Not A.IsPencil",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_vertsOn": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (i : Fin 3), Eq (A.vertsOn i) 2",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_vertsOn_ne_three": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     ∀ (i : Fin 3), Ne (A.vertsOn i) 3",
+      "ThreeVertexLineCoverPseudolineArrangements.two_curves_isPencil": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 2), A.IsPencil",
+      "ThreeVertexLineCoverPseudolineArrangements.two_le_vertsOn_aux": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n},   Not A.IsPencil → ∀ (i : Fin n), instLENat.le 2 (A.vertsOn i)",
+      "ThreeVertexLineCoverPseudolineArrangements.upper_bound": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} {K : Nat},   instLENat.le 3 n →     Not A.IsPencil →       (∀ (i : Fin n), instLENat.le (A.vertsOn i) K) →         ∀ {S : Finset ThreeVertexLineCoverPseudolineArrangements.RP2},           Set.instLE.le (Finset.instSetLike.coe S) A.vertexSet →             Eq S.card 3 →               instLENat.le (A.linesMeeting S).ncard                 (ite (Eq K 2) 3 (ite (Even K) (instHAdd.hAdd (instHMul.hMul 2 K) 1) (instHMul.hMul 2 K)))",
+      "ThreeVertexLineCoverPseudolineArrangements.vertsOn_le": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n} {ι : Type u_1} {i : Fin n}   (J : Finset ι) (f : ι → Fin n),   (∀ (k : ι), SetLike.instMembership.mem J k → Ne i (f k)) →     (∀ (p : ThreeVertexLineCoverPseudolineArrangements.RP2),         Set.instMembership.mem A.vertexSet p →           Set.instMembership.mem (A.curve i) p →             Exists fun k => And (SetLike.instMembership.mem J k) (Set.instMembership.mem (A.curve (f k)) p)) →       instLENat.le (A.vertsOn i) J.card",
+      "ThreeVertexLineCoverPseudolineArrangements.verts_ge": "∀ {n : Nat} {A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n}   (S : ThreeVertexLineCoverPseudolineArrangements.Sides A) {P Q R : ThreeVertexLineCoverPseudolineArrangements.S2},   Ne (ThreeVertexLineCoverPseudolineArrangements.toRP2 Q) (ThreeVertexLineCoverPseudolineArrangements.toRP2 R) →     Set.instMembership.mem A.vertexSet (ThreeVertexLineCoverPseudolineArrangements.toRP2 P) →       ∀ {a : Fin n},         ThreeVertexLineCoverPseudolineArrangements.Only A P Q R a →           instLENat.le             (instHAdd.hAdd               (instHAdd.hAdd (instHAdd.hAdd 1 (ThreeVertexLineCoverPseudolineArrangements.both A P Q R).card)                 (ThreeVertexLineCoverPseudolineArrangements.cl A Q R P).card)               (ThreeVertexLineCoverPseudolineArrangements.cl A R P Q).card)             (instHAdd.hAdd (instHAdd.hAdd (A.vertsOn a) (ThreeVertexLineCoverPseudolineArrangements.tn S P Q R a 1))               (ThreeVertexLineCoverPseudolineArrangements.tn S P Q R a (-1)))",
+      "ThreeVertexLineCoverPseudolineArrangements.windFn": "OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3 →   ThreeVertexLineCoverPseudolineArrangements.E3 →     ThreeVertexLineCoverPseudolineArrangements.E3 → ThreeVertexLineCoverPseudolineArrangements.E3 → Complex",
+      "ThreeVertexLineCoverPseudolineArrangements.windFn_low": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   (y₀ y : ThreeVertexLineCoverPseudolineArrangements.E3),   Eq     (ThreeVertexLineCoverPseudolineArrangements.windFn b y₀       (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg (OrthonormalBasis.instFunLike.coe b 2)) y)     (Complex.ofReal       (instHMul.hMul         (instHMul.hMul           (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm y)             ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) y))           (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm y₀)             ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) y₀)))         2))",
+      "ThreeVertexLineCoverPseudolineArrangements.windFn_ne_zero": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   {y₀ x y : ThreeVertexLineCoverPseudolineArrangements.E3},   Ne x 0 →     Real.instLT.lt 0         (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm y)           ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) y)) →       Real.instLT.lt 0           (instHAdd.hAdd ((PiLp.instNorm 2 fun x => Real).norm y₀)             ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe b 2) y₀)) →         (∀ (c : Real), Real.instLT.lt 0 c → Ne x (instHSMul.hSMul c y)) →           (∀ (c : Real), Real.instLT.lt 0 c → Ne x (instHSMul.hSMul c y₀)) →             Ne (ThreeVertexLineCoverPseudolineArrangements.windFn b y₀ x y) 0",
+      "ThreeVertexLineCoverPseudolineArrangements.windFn_up": "∀ (b : OrthonormalBasis (Fin 3) Real ThreeVertexLineCoverPseudolineArrangements.E3)   (y₀ y : ThreeVertexLineCoverPseudolineArrangements.E3),   Eq (ThreeVertexLineCoverPseudolineArrangements.windFn b y₀ (OrthonormalBasis.instFunLike.coe b 2) y)     (instHMul.hMul       (instHMul.hMul (ThreeVertexLineCoverPseudolineArrangements.horiz b y)         (RingHom.instFunLike.coe (starRingEnd Complex) (ThreeVertexLineCoverPseudolineArrangements.horiz b y₀)))       2)",
+      "ThreeVertexLineCoverPseudolineArrangements.witness_two_le_vertsOn": "Exists fun n => Exists fun A => Exists fun x => Exists fun x => True",
+      "ThreeVertexLineCoverPseudolineArrangements.zero_notMem_linesMeeting": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3),   (∀ (i : Fin 3),       Eq (A.curve i)         (Set.image ThreeVertexLineCoverPseudolineArrangements.toRP2 (Set.ofPred fun x => Eq (x.val.ofLp i) 0))) →     Not       (Set.instMembership.mem         (A.linesMeeting           (Finset.instSingleton.singleton             (ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0))))         0)",
+      "ThreeVertexLineCoverPseudolineArrangements.zero_not_S2": "Not (Exists fun x => Eq x.val 0)"
+    },
+    "verify_axiom_queries_count": 257,
+    "trusted_definition_surface": [
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.h (ThreeVertexLineCoverPseudolineArrangements.Side)",
+      "ThreeVertexLineCoverPseudolineArrangements.Frame.p (ThreeVertexLineCoverPseudolineArrangements.Side)",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.curve (ThreeVertexLineCoverPseudolineArrangements.Defs)",
+      "ThreeVertexLineCoverPseudolineArrangements.Sides.s (ThreeVertexLineCoverPseudolineArrangements.Side)"
+    ],
+    "custom_definition_count": 4,
+    "spec_comparator_checked": 19,
+    "spec_comparator_theorems_checked": 3,
+    "spec_comparator_definitions_checked": 16,
+    "spec_helpers_compared": [],
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max": "∀ (K : ℕ), 2 ≤ K → IsGreatest {u : ℕ | ∃ (n : ℕ) (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n) (S : Finset ThreeVertexLineCoverPseudolineArrangements.RP2), 3 ≤ n ∧ ¬A.IsPencil ∧ (∀ (i : Fin n), A.vertsOn i ≤ K) ∧ ↑S ⊆ A.vertexSet ∧ S.card = 3 ∧ u = (A.linesMeeting S).ncard} (if K = 2 then 3 else if Even K then 2 * K + 1 else 2 * K)",
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max_straight": "∀ (K : ℕ), 2 ≤ K → IsGreatest {u : ℕ | ∃ (n : ℕ) (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n) (S : Finset ThreeVertexLineCoverPseudolineArrangements.RP2), (∀ (i : Fin n), ∃ (W : Submodule ℝ ThreeVertexLineCoverPseudolineArrangements.E3), Module.finrank ℝ ↥W = 2 ∧ A.curve i = ThreeVertexLineCoverPseudolineArrangements.projLine W) ∧ 3 ≤ n ∧ ¬A.IsPencil ∧ (∀ (i : Fin n), A.vertsOn i ≤ K) ∧ ↑S ⊆ A.vertexSet ∧ S.card = 3 ∧ u = (A.linesMeeting S).ncard} (if K = 2 then 3 else if Even K then 2 * K + 1 else 2 * K)",
+      "ThreeVertexLineCoverPseudolineArrangements.two_le_vertsOn": "∀ {n : ℕ} (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n), ¬A.IsPencil → ∀ (i : Fin n), 2 ≤ A.vertsOn i"
+    },
+    "statement_sha256": {
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max": "76621b76bd6e1a92d081dc3eb201464a713e4da99aaf3cce065d6d7a28debe8b",
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max_straight": "aa6a16ccbb087a9842a4333e45b30f06e7db6397423b3425fc171c6ba5c43256",
+      "ThreeVertexLineCoverPseudolineArrangements.two_le_vertsOn": "eabe8d589804adf0da2998d9a75c8488cc3947047f9c792338acef58ff1d2461"
+    },
+    "binders": {
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max": 2,
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max_straight": 2,
+      "ThreeVertexLineCoverPseudolineArrangements.two_le_vertsOn": 4
+    },
+    "witness_coverage": {
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max": "required",
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max_straight": "required",
+      "ThreeVertexLineCoverPseudolineArrangements.two_le_vertsOn": "required"
+    },
+    "nonvacuity": {
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max": "∃ (K : ℕ) (_ : 2 ≤ K), True",
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max_straight": "∃ (K : ℕ) (_ : 2 ≤ K), True",
+      "ThreeVertexLineCoverPseudolineArrangements.two_le_vertsOn": "∃ (n : ℕ) (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n) (_ : ¬A.IsPencil) (i : Fin n), True"
+    },
+    "witnesses": {
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max": [
+        "ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max",
+        "ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max_straight"
+      ],
+      "ThreeVertexLineCoverPseudolineArrangements.three_center_max_straight": [
+        "ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max",
+        "ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max_straight"
+      ],
+      "ThreeVertexLineCoverPseudolineArrangements.two_le_vertsOn": [
+        "ThreeVertexLineCoverPseudolineArrangements.witness_two_le_vertsOn"
+      ]
+    },
+    "surface": [
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.linesMeeting",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.mk",
+      "ThreeVertexLineCoverPseudolineArrangements.CrossAt",
+      "ThreeVertexLineCoverPseudolineArrangements.E3",
+      "ThreeVertexLineCoverPseudolineArrangements.SameOrAntipodal",
+      "ThreeVertexLineCoverPseudolineArrangements.S2",
+      "ThreeVertexLineCoverPseudolineArrangements.RP2",
+      "ThreeVertexLineCoverPseudolineArrangements.IsPseudoline",
+      "ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertexSet",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertsOn",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.IsPencil",
+      "ThreeVertexLineCoverPseudolineArrangements.projLine",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2"
+    ],
+    "domain_model_surface": [
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.linesMeeting",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement",
+      "ThreeVertexLineCoverPseudolineArrangements.CrossAt",
+      "ThreeVertexLineCoverPseudolineArrangements.E3",
+      "ThreeVertexLineCoverPseudolineArrangements.SameOrAntipodal",
+      "ThreeVertexLineCoverPseudolineArrangements.S2",
+      "ThreeVertexLineCoverPseudolineArrangements.RP2",
+      "ThreeVertexLineCoverPseudolineArrangements.IsPseudoline",
+      "ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertexSet",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertsOn",
+      "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.IsPencil",
+      "ThreeVertexLineCoverPseudolineArrangements.projLine",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertsOn",
+        "details": [
+          "Set.ncard"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "ThreeVertexLineCoverPseudolineArrangements.three_center_max",
+        "details": [
+          "Set.ncard"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "junk_value_api",
+        "declaration": "ThreeVertexLineCoverPseudolineArrangements.three_center_max_straight",
+        "details": [
+          "Set.ncard"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.curve"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.arrangement_curves_ne",
+        "statement": "∀ {n : ℕ} (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n) (i j : Fin n), i ≠ j → A.curve i ≠ A.curve j"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.IsPencil"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.two_curves_isPencil",
+        "statement": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 2), A.IsPencil"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.projLine",
+          "ThreeVertexLineCoverPseudolineArrangements.E3",
+          "ThreeVertexLineCoverPseudolineArrangements.basisPt",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.basisPt_notMem_projLine",
+        "statement": "ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) ∉ ThreeVertexLineCoverPseudolineArrangements.projLine (ℝ ∙ ↑(ThreeVertexLineCoverPseudolineArrangements.basisPt 0))ᗮ"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement",
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.curve"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.repeated_line_not_arrangement",
+        "statement": "∀ (L : Set ThreeVertexLineCoverPseudolineArrangements.RP2), ¬∃ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 2), ∀ (i : Fin 2), A.curve i = L"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.linesMeeting",
+          "ThreeVertexLineCoverPseudolineArrangements.corners"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.triangle_linesMeeting_ncard",
+        "statement": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3), (∀ (i : Fin 3), A.curve i = ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp i = 0}) → (A.linesMeeting ThreeVertexLineCoverPseudolineArrangements.corners).ncard = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.S2",
+          "ThreeVertexLineCoverPseudolineArrangements.E3"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.zero_not_S2",
+        "statement": "¬∃ (x : ThreeVertexLineCoverPseudolineArrangements.S2), ↑x = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.IsPencil"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.witness_two_le_vertsOn",
+        "statement": "∃ (n : ℕ) (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n) (_ : ¬A.IsPencil) (x : Fin n), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.SameOrAntipodal",
+          "ThreeVertexLineCoverPseudolineArrangements.basisPt",
+          "ThreeVertexLineCoverPseudolineArrangements.S2",
+          "ThreeVertexLineCoverPseudolineArrangements.E3"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.sameOrAntipodal_neg",
+        "statement": "ThreeVertexLineCoverPseudolineArrangements.SameOrAntipodal (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) (-ThreeVertexLineCoverPseudolineArrangements.basisPt 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.RP2"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.RP2_not_subsingleton",
+        "statement": "¬Subsingleton ThreeVertexLineCoverPseudolineArrangements.RP2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.CrossAt"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.not_crossAt_self",
+        "statement": "∀ (L : Set ThreeVertexLineCoverPseudolineArrangements.RP2) (p : ThreeVertexLineCoverPseudolineArrangements.RP2), ¬ThreeVertexLineCoverPseudolineArrangements.CrossAt L L p"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.three_le_of_not_isPencil",
+        "statement": "∀ {n : ℕ} (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n), ¬A.IsPencil → 3 ≤ n"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.RP2"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.exists_two_points_RP2",
+        "statement": "∃ (p : ThreeVertexLineCoverPseudolineArrangements.RP2) (q : ThreeVertexLineCoverPseudolineArrangements.RP2), p ≠ q"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.E3"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.finrank_E3_ne_two",
+        "statement": "Module.finrank ℝ ThreeVertexLineCoverPseudolineArrangements.E3 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.projLine",
+          "ThreeVertexLineCoverPseudolineArrangements.E3",
+          "ThreeVertexLineCoverPseudolineArrangements.basisPt",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_projLine",
+        "statement": "ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 1) ∈ ThreeVertexLineCoverPseudolineArrangements.projLine (ℝ ∙ ↑(ThreeVertexLineCoverPseudolineArrangements.basisPt 0))ᗮ"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve",
+          "ThreeVertexLineCoverPseudolineArrangements.S2",
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2",
+          "ThreeVertexLineCoverPseudolineArrangements.E3"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.small_circle_isSimpleClosedCurve",
+        "statement": "ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve (ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp 0 = 3 / 5})"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.CrossAt",
+          "ThreeVertexLineCoverPseudolineArrangements.S2",
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2",
+          "ThreeVertexLineCoverPseudolineArrangements.E3",
+          "ThreeVertexLineCoverPseudolineArrangements.basisPt"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.coordinate_lines_cross",
+        "statement": "ThreeVertexLineCoverPseudolineArrangements.CrossAt (ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp 0 = 0}) (ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp 1 = 0}) (ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 2))"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.SameOrAntipodal",
+          "ThreeVertexLineCoverPseudolineArrangements.basisPt"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.not_sameOrAntipodal_basisPt",
+        "statement": "¬ThreeVertexLineCoverPseudolineArrangements.SameOrAntipodal (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max",
+        "statement": "∃ (K : ℕ) (_ : 2 ≤ K), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.linesMeeting",
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2",
+          "ThreeVertexLineCoverPseudolineArrangements.basisPt"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.zero_notMem_linesMeeting",
+        "statement": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3), (∀ (i : Fin 3), A.curve i = ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp i = 0}) → 0 ∉ A.linesMeeting {ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement",
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.curve",
+          "ThreeVertexLineCoverPseudolineArrangements.S2",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2",
+          "ThreeVertexLineCoverPseudolineArrangements.E3"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.exists_coordinate_triangle",
+        "statement": "∃ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3), ∀ (i : Fin 3), A.curve i = ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp i = 0}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2",
+          "ThreeVertexLineCoverPseudolineArrangements.S2",
+          "ThreeVertexLineCoverPseudolineArrangements.E3",
+          "ThreeVertexLineCoverPseudolineArrangements.basisPt"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.toRP2_antipodal",
+        "statement": "ThreeVertexLineCoverPseudolineArrangements.toRP2 (-ThreeVertexLineCoverPseudolineArrangements.basisPt 0) = ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.linesMeeting",
+          "ThreeVertexLineCoverPseudolineArrangements.corners"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.triangle_linesMeeting",
+        "statement": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3), (∀ (i : Fin 3), A.curve i = ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp i = 0}) → A.linesMeeting ThreeVertexLineCoverPseudolineArrangements.corners = Set.univ"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2",
+          "ThreeVertexLineCoverPseudolineArrangements.basisPt"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.toRP2_basisPt_ne",
+        "statement": "ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 0) ≠ ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt 1)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.IsPseudoline",
+          "ThreeVertexLineCoverPseudolineArrangements.S2",
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2",
+          "ThreeVertexLineCoverPseudolineArrangements.E3"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.coordinate_line_isPseudoline",
+        "statement": "ThreeVertexLineCoverPseudolineArrangements.IsPseudoline (ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp 0 = 0})"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertexSet",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2",
+          "ThreeVertexLineCoverPseudolineArrangements.basisPt"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_vertexSet",
+        "statement": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3), (∀ (i : Fin 3), A.curve i = ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp i = 0}) → ∀ (k : Fin 3), ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt k) ∈ A.vertexSet"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertsOn"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.triangle_vertsOn",
+        "statement": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3), (∀ (i : Fin 3), A.curve i = ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp i = 0}) → ∀ (i : Fin 3), A.vertsOn i = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertexSet",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.notMem_vertexSet",
+        "statement": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3), (∀ (i : Fin 3), A.curve i = ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp i = 0}) → ∀ (x : ThreeVertexLineCoverPseudolineArrangements.S2), (↑x).ofLp 1 ≠ 0 → (↑x).ofLp 2 ≠ 0 → ThreeVertexLineCoverPseudolineArrangements.toRP2 x ∉ A.vertexSet"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve",
+          "ThreeVertexLineCoverPseudolineArrangements.S2",
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2",
+          "ThreeVertexLineCoverPseudolineArrangements.E3"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.coordinate_line_isSimpleClosedCurve",
+        "statement": "ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve (ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp 0 = 0})"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertsOn"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.triangle_vertsOn_ne_three",
+        "statement": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3), (∀ (i : Fin 3), A.curve i = ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp i = 0}) → ∀ (i : Fin 3), A.vertsOn i ≠ 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.IsPseudoline",
+          "ThreeVertexLineCoverPseudolineArrangements.S2",
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2",
+          "ThreeVertexLineCoverPseudolineArrangements.E3"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.small_circle_not_isPseudoline",
+        "statement": "¬ThreeVertexLineCoverPseudolineArrangements.IsPseudoline (ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp 0 = 3 / 5})"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.toRP2",
+          "ThreeVertexLineCoverPseudolineArrangements.basisPt"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.toRP2_basisPt_injective",
+        "statement": "Function.Injective fun (k : Fin 3) => ThreeVertexLineCoverPseudolineArrangements.toRP2 (ThreeVertexLineCoverPseudolineArrangements.basisPt k)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.corners",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertexSet"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.corners_subset_vertexSet",
+        "statement": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3), (∀ (i : Fin 3), A.curve i = ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp i = 0}) → ↑ThreeVertexLineCoverPseudolineArrangements.corners ⊆ A.vertexSet"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.IsPencil"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.triangle_not_isPencil",
+        "statement": "∀ (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement 3), (∀ (i : Fin 3), A.curve i = ThreeVertexLineCoverPseudolineArrangements.toRP2 '' {x : ThreeVertexLineCoverPseudolineArrangements.S2 | (↑x).ofLp i = 0}) → ¬A.IsPencil"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.S2",
+          "ThreeVertexLineCoverPseudolineArrangements.E3"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_S2",
+        "statement": "∃ (x : ThreeVertexLineCoverPseudolineArrangements.S2), ↑x = EuclideanSpace.single 0 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.E3"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.finrank_E3",
+        "statement": "Module.finrank ℝ ThreeVertexLineCoverPseudolineArrangements.E3 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve",
+          "ThreeVertexLineCoverPseudolineArrangements.RP2"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.point_not_isSimpleClosedCurve",
+        "statement": "∀ (p : ThreeVertexLineCoverPseudolineArrangements.RP2), ¬ThreeVertexLineCoverPseudolineArrangements.IsSimpleClosedCurve {p}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement",
+          "ThreeVertexLineCoverPseudolineArrangements.RP2",
+          "ThreeVertexLineCoverPseudolineArrangements.E3",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.curve",
+          "ThreeVertexLineCoverPseudolineArrangements.projLine",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.IsPencil",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertsOn",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.vertexSet",
+          "ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement.linesMeeting"
+        ],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.triangle_attains_three",
+        "statement": "∃ (n : ℕ) (A : ThreeVertexLineCoverPseudolineArrangements.PseudolineArrangement n) (S : Finset ThreeVertexLineCoverPseudolineArrangements.RP2), (∀ (i : Fin n), ∃ (W : Submodule ℝ ThreeVertexLineCoverPseudolineArrangements.E3), Module.finrank ℝ ↥W = 2 ∧ A.curve i = ThreeVertexLineCoverPseudolineArrangements.projLine W) ∧ 3 ≤ n ∧ ¬A.IsPencil ∧ (∀ (i : Fin n), A.vertsOn i ≤ 2) ∧ ↑S ⊆ A.vertexSet ∧ S.card = 3 ∧ 3 = (A.linesMeeting S).ncard"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max_straight",
+        "statement": "∃ (K : ℕ) (_ : 2 ≤ K), True"
+      }
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_projLine",
+        "ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_vertexSet",
+        "ThreeVertexLineCoverPseudolineArrangements.coordinate_line_isPseudoline",
+        "ThreeVertexLineCoverPseudolineArrangements.coordinate_line_isSimpleClosedCurve",
+        "ThreeVertexLineCoverPseudolineArrangements.coordinate_lines_cross",
+        "ThreeVertexLineCoverPseudolineArrangements.corners_subset_vertexSet",
+        "ThreeVertexLineCoverPseudolineArrangements.exists_coordinate_triangle",
+        "ThreeVertexLineCoverPseudolineArrangements.sameOrAntipodal_neg",
+        "ThreeVertexLineCoverPseudolineArrangements.small_circle_isSimpleClosedCurve",
+        "ThreeVertexLineCoverPseudolineArrangements.toRP2_antipodal",
+        "ThreeVertexLineCoverPseudolineArrangements.toRP2_basisPt_injective",
+        "ThreeVertexLineCoverPseudolineArrangements.triangle_attains_three",
+        "ThreeVertexLineCoverPseudolineArrangements.triangle_linesMeeting",
+        "ThreeVertexLineCoverPseudolineArrangements.triangle_linesMeeting_ncard",
+        "ThreeVertexLineCoverPseudolineArrangements.triangle_vertsOn",
+        "ThreeVertexLineCoverPseudolineArrangements.two_curves_isPencil"
+      ],
+      "negative": [
+        "ThreeVertexLineCoverPseudolineArrangements.arrangement_curves_ne",
+        "ThreeVertexLineCoverPseudolineArrangements.basisPt_notMem_projLine",
+        "ThreeVertexLineCoverPseudolineArrangements.notMem_vertexSet",
+        "ThreeVertexLineCoverPseudolineArrangements.not_crossAt_self",
+        "ThreeVertexLineCoverPseudolineArrangements.not_sameOrAntipodal_basisPt",
+        "ThreeVertexLineCoverPseudolineArrangements.point_not_isSimpleClosedCurve",
+        "ThreeVertexLineCoverPseudolineArrangements.repeated_line_not_arrangement",
+        "ThreeVertexLineCoverPseudolineArrangements.small_circle_not_isPseudoline",
+        "ThreeVertexLineCoverPseudolineArrangements.toRP2_basisPt_ne",
+        "ThreeVertexLineCoverPseudolineArrangements.triangle_not_isPencil",
+        "ThreeVertexLineCoverPseudolineArrangements.triangle_vertsOn_ne_three",
+        "ThreeVertexLineCoverPseudolineArrangements.zero_notMem_linesMeeting"
+      ]
+    }
+  },
+  "target": "ThreeVertexLineCoverPseudolineArrangements",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "ThreeVertexLineCoverPseudolineArrangements/Sanity.lean",
+  "source_files": 16,
+  "sources_sha256": "6997498388f7947959589829007676c70faa1d16d57fcf3aca5f44e8a7688c9b",
+  "per_file_sha256": {
+    "ThreeVertexLineCoverPseudolineArrangements.lean": "b9ee9c91d5d6cac5cb9b78e41c3f1f3aab3b76d14e86b95253e67589c882c0d7",
+    "ThreeVertexLineCoverPseudolineArrangements/Arith.lean": "ef6ce04a4e95a4847d342d29a40df3023e9c855cdde49a68fc6906630a9dca83",
+    "ThreeVertexLineCoverPseudolineArrangements/Count.lean": "b9fec999d0ca78a848b1464769c8ccb5ba5540b342620a8379705e96ecab57f3",
+    "ThreeVertexLineCoverPseudolineArrangements/Defs.lean": "8d61457318a5049661608adf3d374a07c81fc4d19eb0ff3346a2992db81aa2ce",
+    "ThreeVertexLineCoverPseudolineArrangements/Grid.lean": "33f357e48eb64750f56f05f63939810d710ba3e6a716f283a06127a1897749d4",
+    "ThreeVertexLineCoverPseudolineArrangements/HelperTests.lean": "7bcc7e9426855639e7e6e7f7fb1dbc95f8b52a230dec4bb6cb288ebc5031bfaa",
+    "ThreeVertexLineCoverPseudolineArrangements/Lift.lean": "52d00f4ab02c494f2bc4f53fcf5e82ed61899a4cfc3fbe0ee7196b7b716be4c0",
+    "ThreeVertexLineCoverPseudolineArrangements/Lines.lean": "b6ed6a4ce359c2814087ca1f53e084787a324edfe7717606979f25dcafa4341b",
+    "ThreeVertexLineCoverPseudolineArrangements/LogLift.lean": "1f40fe29ec37268381abe29fb3a0a80de4cc39ea7852e61015ccc7222b26d2ba",
+    "ThreeVertexLineCoverPseudolineArrangements/Main.lean": "f2c655c6623d6cbaaf100562f396c55cefa6885a0f105cfaacb53c4af67c62d8",
+    "ThreeVertexLineCoverPseudolineArrangements/Sanity.lean": "fefc01bbd4a1f1b8fd14f8b8ce80048b75e4e04a0f258a4865e374c1d66eba71",
+    "ThreeVertexLineCoverPseudolineArrangements/Separate.lean": "52d0615db753f985f6cebfbe82510ebb8a6b6d1e649e7a7c9f055b5303ef0ae7",
+    "ThreeVertexLineCoverPseudolineArrangements/Side.lean": "71b067c52af70295e52518abf007272d9182ccaaa951cdc35209bd87bbf46673",
+    "ThreeVertexLineCoverPseudolineArrangements/Signs.lean": "c40c5bd6b107e9d51b552b0df37437473da45147d8901e5abadc4e611f07c219",
+    "ThreeVertexLineCoverPseudolineArrangements/Upper.lean": "ff5057600ef64ebeb09ba28cd77ff05d4a6119adeb4bea12dd7e05fa40f02b6b",
+    "ThreeVertexLineCoverPseudolineArrangements/Verify.lean": "71255f2a31509014ebc33855aa4c08e76ab1306c0d69882d401d5eaa056edd68"
+  },
+  "inputs_sha256": {
+    "ThreeVertexLineCoverPseudolineArrangements/Verify.lean": "71255f2a31509014ebc33855aa4c08e76ab1306c0d69882d401d5eaa056edd68",
+    "ThreeVertexLineCoverPseudolineArrangements.lean": "b9ee9c91d5d6cac5cb9b78e41c3f1f3aab3b76d14e86b95253e67589c882c0d7",
+    "ThreeVertexLineCoverPseudolineArrangements/Arith.lean": "ef6ce04a4e95a4847d342d29a40df3023e9c855cdde49a68fc6906630a9dca83",
+    "ThreeVertexLineCoverPseudolineArrangements/Count.lean": "b9fec999d0ca78a848b1464769c8ccb5ba5540b342620a8379705e96ecab57f3",
+    "ThreeVertexLineCoverPseudolineArrangements/Defs.lean": "8d61457318a5049661608adf3d374a07c81fc4d19eb0ff3346a2992db81aa2ce",
+    "ThreeVertexLineCoverPseudolineArrangements/Grid.lean": "33f357e48eb64750f56f05f63939810d710ba3e6a716f283a06127a1897749d4",
+    "ThreeVertexLineCoverPseudolineArrangements/HelperTests.lean": "7bcc7e9426855639e7e6e7f7fb1dbc95f8b52a230dec4bb6cb288ebc5031bfaa",
+    "ThreeVertexLineCoverPseudolineArrangements/Lift.lean": "52d00f4ab02c494f2bc4f53fcf5e82ed61899a4cfc3fbe0ee7196b7b716be4c0",
+    "ThreeVertexLineCoverPseudolineArrangements/Lines.lean": "b6ed6a4ce359c2814087ca1f53e084787a324edfe7717606979f25dcafa4341b",
+    "ThreeVertexLineCoverPseudolineArrangements/LogLift.lean": "1f40fe29ec37268381abe29fb3a0a80de4cc39ea7852e61015ccc7222b26d2ba",
+    "ThreeVertexLineCoverPseudolineArrangements/Main.lean": "f2c655c6623d6cbaaf100562f396c55cefa6885a0f105cfaacb53c4af67c62d8",
+    "ThreeVertexLineCoverPseudolineArrangements/Sanity.lean": "fefc01bbd4a1f1b8fd14f8b8ce80048b75e4e04a0f258a4865e374c1d66eba71",
+    "ThreeVertexLineCoverPseudolineArrangements/Separate.lean": "52d0615db753f985f6cebfbe82510ebb8a6b6d1e649e7a7c9f055b5303ef0ae7",
+    "ThreeVertexLineCoverPseudolineArrangements/Side.lean": "71b067c52af70295e52518abf007272d9182ccaaa951cdc35209bd87bbf46673",
+    "ThreeVertexLineCoverPseudolineArrangements/Signs.lean": "c40c5bd6b107e9d51b552b0df37437473da45147d8901e5abadc4e611f07c219",
+    "ThreeVertexLineCoverPseudolineArrangements/Upper.lean": "ff5057600ef64ebeb09ba28cd77ff05d4a6119adeb4bea12dd7e05fa40f02b6b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "1b4e266a70ee62dc912c8a3ee02f98a4f85b7227dc6e3e0427103fd1882f850f"
+  },
+  "per_file_code_signatures": {
+    "ThreeVertexLineCoverPseudolineArrangements.lean": {
+      "code_sha256": "5a75820d31f2c1c4c1df70bf3185c248993befaa6a1dfdf4d9b6745c38b0a16d",
+      "code_lines": 4,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Arith.lean": {
+      "code_sha256": "ad0289545328ed02e26560231a4a1cdd1e0eed0a7a4c2a3be0544bfe57a652d2",
+      "code_lines": 211,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Count.lean": {
+      "code_sha256": "baf78819bc47f725ec70cc93eb8f644e88ae47f6f4ec84519b4278528e98abb1",
+      "code_lines": 297,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "mod_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          93,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "mod_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Defs.lean": {
+      "code_sha256": "5f6051d2790d37b682a73b768ce3cc42937d460003531bf75786bf1308c59bef",
+      "code_lines": 36,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          9,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          21,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Grid.lean": {
+      "code_sha256": "2c789319f761e49e392fd78239885cc8b51129955e76cd26dbca1af066a8be18",
+      "code_lines": 340,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/HelperTests.lean": {
+      "code_sha256": "6a4c786ca091908c1b351aacae00ae76932447ff3a40da3a8342c063536a87c3",
+      "code_lines": 345,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "mod_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "mod_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          161,
+          false,
+          "mod_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          231,
+          false,
+          "mod_doc"
+        ],
+        [
+          231,
+          false,
+          "decl_doc"
+        ],
+        [
+          314,
+          false,
+          "decl_doc"
+        ],
+        [
+          330,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Lift.lean": {
+      "code_sha256": "2bb4decb4199c3695b542a6ddd97cec3476ea78b9a96a927d5c48ae1051718e8",
+      "code_lines": 393,
+      "doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ],
+        [
+          235,
+          false,
+          "decl_doc"
+        ],
+        [
+          242,
+          false,
+          "decl_doc"
+        ],
+        [
+          308,
+          false,
+          "decl_doc"
+        ],
+        [
+          373,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Lines.lean": {
+      "code_sha256": "da0ce5db1db15d5d8fea7b7aa662f1a0cd80321da2880684fc93a678af6d1716",
+      "code_lines": 420,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          45,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          84,
+          false,
+          "mod_doc"
+        ],
+        [
+          161,
+          false,
+          "mod_doc"
+        ],
+        [
+          222,
+          false,
+          "mod_doc"
+        ],
+        [
+          401,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/LogLift.lean": {
+      "code_sha256": "314aceaa0bc71a741a9af4dd9cb36a035a550e75dc1fc7acd1bccc5727c817d7",
+      "code_lines": 387,
+      "doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Main.lean": {
+      "code_sha256": "538f88f14cf70119c4141ffb1e822a319d25f418b7028fdc93bae24010e0654e",
+      "code_lines": 30,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Sanity.lean": {
+      "code_sha256": "3c6c3020d73a42d80b044e5dafdac253eb64bac964e4e005fd3008e98ce8c1ae",
+      "code_lines": 376,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "mod_doc"
+        ],
+        [
+          58,
+          false,
+          "mod_doc"
+        ],
+        [
+          84,
+          false,
+          "mod_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          157,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "mod_doc"
+        ],
+        [
+          205,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "mod_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ],
+        [
+          234,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          325,
+          false,
+          "decl_doc"
+        ],
+        [
+          337,
+          false,
+          "decl_doc"
+        ],
+        [
+          343,
+          false,
+          "decl_doc"
+        ],
+        [
+          347,
+          false,
+          "decl_doc"
+        ],
+        [
+          358,
+          false,
+          "mod_doc"
+        ],
+        [
+          364,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Separate.lean": {
+      "code_sha256": "27a6e7a3865769c33088bfaf1f9f511c06d6a87a074219fef3f3838cc27bf7e0",
+      "code_lines": 246,
+      "doc_slots": [
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          221,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Side.lean": {
+      "code_sha256": "baf1ace4da6e0adf266a5caf39d3f52b250de36e37567ee0bd5190f8b8d55c9e",
+      "code_lines": 323,
+      "doc_slots": [
+        [
+          8,
+          false,
+          "mod_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          198,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          239,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Signs.lean": {
+      "code_sha256": "fd5d5099da5e6f57464f6751f9a072d98ead7b2396201ca27ced97f5b13e1b02",
+      "code_lines": 390,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          76,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          162,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          275,
+          false,
+          "decl_doc"
+        ],
+        [
+          318,
+          false,
+          "decl_doc"
+        ],
+        [
+          344,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Upper.lean": {
+      "code_sha256": "b6ca639445005d299136bc7a0406c20c0220403efe987f2ecb7b00eb2428a785",
+      "code_lines": 312,
+      "doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "mod_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          107,
+          false,
+          "mod_doc"
+        ],
+        [
+          107,
+          false,
+          "decl_doc"
+        ],
+        [
+          148,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          279,
+          false,
+          "decl_doc"
+        ],
+        [
+          293,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ThreeVertexLineCoverPseudolineArrangements/Verify.lean": {
+      "code_sha256": "584dda55a5830d4d78b2475138eef3a3319c2c6cb2f6afe2eca116a82c52a1eb",
+      "code_lines": 259,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "1b4e266a70ee62dc912c8a3ee02f98a4f85b7227dc6e3e0427103fd1882f850f",
+    "lakefile.toml": "f5c8022408bf8b82b6a16ab07435369c558ec06eb86ad722f8549e7a0ee37fe8"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "ThreeVertexLineCoverPseudolineArrangements.arrangement_curves_ne",
+      "ThreeVertexLineCoverPseudolineArrangements.two_curves_isPencil",
+      "ThreeVertexLineCoverPseudolineArrangements.basisPt_notMem_projLine",
+      "ThreeVertexLineCoverPseudolineArrangements.repeated_line_not_arrangement",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_linesMeeting_ncard",
+      "ThreeVertexLineCoverPseudolineArrangements.zero_not_S2",
+      "ThreeVertexLineCoverPseudolineArrangements.witness_two_le_vertsOn",
+      "ThreeVertexLineCoverPseudolineArrangements.sameOrAntipodal_neg",
+      "ThreeVertexLineCoverPseudolineArrangements.RP2_not_subsingleton",
+      "ThreeVertexLineCoverPseudolineArrangements.not_crossAt_self",
+      "ThreeVertexLineCoverPseudolineArrangements.three_le_of_not_isPencil",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_two_points_RP2",
+      "ThreeVertexLineCoverPseudolineArrangements.finrank_E3_ne_two",
+      "ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_projLine",
+      "ThreeVertexLineCoverPseudolineArrangements.small_circle_isSimpleClosedCurve",
+      "ThreeVertexLineCoverPseudolineArrangements.coordinate_lines_cross",
+      "ThreeVertexLineCoverPseudolineArrangements.not_sameOrAntipodal_basisPt",
+      "ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max",
+      "ThreeVertexLineCoverPseudolineArrangements.zero_notMem_linesMeeting",
+      "ThreeVertexLineCoverPseudolineArrangements.exists_coordinate_triangle",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2_antipodal",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_linesMeeting",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2_basisPt_ne",
+      "ThreeVertexLineCoverPseudolineArrangements.coordinate_line_isPseudoline",
+      "ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_vertexSet",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_vertsOn",
+      "ThreeVertexLineCoverPseudolineArrangements.notMem_vertexSet",
+      "ThreeVertexLineCoverPseudolineArrangements.coordinate_line_isSimpleClosedCurve",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_vertsOn_ne_three",
+      "ThreeVertexLineCoverPseudolineArrangements.small_circle_not_isPseudoline",
+      "ThreeVertexLineCoverPseudolineArrangements.toRP2_basisPt_injective",
+      "ThreeVertexLineCoverPseudolineArrangements.corners_subset_vertexSet",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_not_isPencil",
+      "ThreeVertexLineCoverPseudolineArrangements.basisPt_mem_S2",
+      "ThreeVertexLineCoverPseudolineArrangements.finrank_E3",
+      "ThreeVertexLineCoverPseudolineArrangements.point_not_isSimpleClosedCurve",
+      "ThreeVertexLineCoverPseudolineArrangements.triangle_attains_three",
+      "ThreeVertexLineCoverPseudolineArrangements.witness_three_center_max_straight"
+    ],
+    "nonvacuous_witnesses": 3,
+    "positive_tests": 16,
+    "negative_tests": 12,
+    "errors": []
+  }
+}

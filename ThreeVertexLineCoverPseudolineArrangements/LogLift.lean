@@ -27,7 +27,7 @@ torus of parameters.
 
 public section
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 open Set Filter Topology Complex
 
@@ -427,4 +427,4 @@ theorem no_single_crossing {G D : ℝ → ℂ} (hG : Continuous G) (hD : Continu
   rw [w1, w0] at w2
   exact two_pi_I_ne_zero w2.symm
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

@@ -5,8 +5,8 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou.Count
-public import PseudolineNOver3LowerBou.Arith
+public import ThreeVertexLineCoverPseudolineArrangements.Count
+public import ThreeVertexLineCoverPseudolineArrangements.Arith
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -24,7 +24,7 @@ public section
 
 open Set
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 variable {n : ℕ} {A : PseudolineArrangement n}
 
@@ -365,4 +365,4 @@ theorem upper_bound {K : ℕ} (hn : 3 ≤ n) (hA : ¬ A.IsPencil) (hK : ∀ i, A
   · exact h.1
   · exact h.2 (Nat.not_even_iff.1 he)
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

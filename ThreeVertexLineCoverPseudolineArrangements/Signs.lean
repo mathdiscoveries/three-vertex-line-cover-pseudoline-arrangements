@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou.Side
+public import ThreeVertexLineCoverPseudolineArrangements.Side
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
@@ -33,7 +33,7 @@ public section
 
 open Set
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 variable {n : ℕ} {A : PseudolineArrangement n}
 
@@ -479,4 +479,4 @@ theorem concurrent_of_rank {u v w : Fin n → ℝ} {b₀ c₀ : Fin n} (hb₀ : 
 
 end Centred
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

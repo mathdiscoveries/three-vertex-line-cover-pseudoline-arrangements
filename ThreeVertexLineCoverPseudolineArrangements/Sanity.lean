@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou.Main
+public import ThreeVertexLineCoverPseudolineArrangements.Main
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
@@ -24,7 +24,7 @@ coordinate lines of the projective plane.
 
 public section
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 open Real Topology
 
@@ -480,4 +480,4 @@ theorem triangle_attains_three :
     le_rfl, triangle_not_isPencil A hA, fun i => (triangle_vertsOn A hA i).le,
     corners_subset_vertexSet A hA, corners_card, (triangle_linesMeeting_ncard A hA).symm⟩
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

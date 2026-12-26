@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou.Sanity
+public import ThreeVertexLineCoverPseudolineArrangements.Sanity
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -21,7 +21,7 @@ of them use the triangle of the three coordinate lines. The rankings are tested 
 
 public section
 
-namespace PseudolineNOver3LowerBou.HelperTests
+namespace ThreeVertexLineCoverPseudolineArrangements.HelperTests
 
 /-! ## The sphere -/
 
@@ -442,4 +442,4 @@ theorem rankProp_fails : ¬ ∀ (n : ℕ) (A : PseudolineArrangement n) (S : Sid
   exact hkl ((h k l).1 (H 7 A S P Q R (a k) (a l) (b l) (b k) c (ha k) (ha l) (hb l) (hb k) hc hs
     ((h k k).2 rfl) ((h l l).2 rfl) (by simp)))
 
-end PseudolineNOver3LowerBou.HelperTests
+end ThreeVertexLineCoverPseudolineArrangements.HelperTests

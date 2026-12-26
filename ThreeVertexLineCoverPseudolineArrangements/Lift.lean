@@ -5,8 +5,8 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou.Lines
-public import PseudolineNOver3LowerBou.LogLift
+public import ThreeVertexLineCoverPseudolineArrangements.Lines
+public import ThreeVertexLineCoverPseudolineArrangements.LogLift
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Geometry.Manifold.Instances.Sphere
@@ -32,7 +32,7 @@ public section
 
 open Set Topology
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 /-! ## The covering of the projective plane by the sphere -/
 
@@ -445,4 +445,4 @@ theorem exists_lift (hn : 2 ≤ n) (i : Fin n) : ∃ Γ : ℝ → S2, Continuous
 
 end PseudolineArrangement
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

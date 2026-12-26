@@ -16,12 +16,12 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 
 For every bound `K ≥ 2` on the number of vertices on a pseudoline, the largest number of pseudolines
 through at least one of three distinct vertices. This file contains the definitions and the
-statements only. The proofs are in the library `PseudolineNOver3LowerBou`.
+statements only. The proofs are in the library `ThreeVertexLineCoverPseudolineArrangements`.
 -/
 
 @[expose] public section
 
-namespace PseudolineNOver3LowerBou
+namespace ThreeVertexLineCoverPseudolineArrangements
 
 /-! ## The real projective plane -/
 
@@ -125,4 +125,4 @@ theorem two_le_vertsOn {n : ℕ} (A : PseudolineArrangement n) (hA : ¬ A.IsPenc
     2 ≤ A.vertsOn i :=
   sorry
 
-end PseudolineNOver3LowerBou
+end ThreeVertexLineCoverPseudolineArrangements

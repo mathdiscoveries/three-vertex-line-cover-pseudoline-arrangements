@@ -5,7 +5,7 @@ Authors: Tyler B. Hughes
 -/
 module
 
-public import PseudolineNOver3LowerBou
+public import ThreeVertexLineCoverPseudolineArrangements
 
 /-! The theorems stated in `Challenge.lean`, proved under the same names and with the same
-statements in `PseudolineNOver3LowerBou`. -/
+statements in `ThreeVertexLineCoverPseudolineArrangements`. -/
