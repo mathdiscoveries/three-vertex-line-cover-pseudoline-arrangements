@@ -1,4 +1,4 @@
-# Exact Maximum Three-Vertex Line Cover in Pseudoline Arrangements with Bounded Vertices per Line (Lean 4)
+# Three-Vertex Line Cover in Pseudoline Arrangements (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 
