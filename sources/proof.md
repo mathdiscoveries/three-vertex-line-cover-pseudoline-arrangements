@@ -1,18 +1,14 @@
 # Proof of the Exact Formula for $f(K)$
 
-The arrangements are those of `sources/target.md`: finite sets of at least three distinct pseudolines
-in $\mathbb{RP}^2$, called lines, with no point on all of them, such that every two of them meet in
-exactly one point and cross there. A vertex is a point on at least two lines. Vertices on a line are
-counted without multiplicity, and a line through two or three of the chosen vertices is counted once.
-Here $K \ge 2$ is an integer.
+A **pseudoline** is a simple closed curve in the real projective plane $\mathbb{RP}^2$ whose complement is connected. An **arrangement** (of pseudolines) is a finite set $\mathcal{A}$ of at least three distinct pseudolines in $\mathbb{RP}^2$—called its **lines**—such that every two distinct lines in $\mathcal{A}$ intersect in exactly one point, where they cross transversely, and no single point of $\mathbb{RP}^2$ lies on all lines of $\mathcal{A}$. A **vertex** of $\mathcal{A}$ is a point of $\mathbb{RP}^2$ lying on at least two lines of $\mathcal{A}$; vertices on a line are counted as distinct points without multiplicity. For any three distinct vertices $P, Q, R$ of $\mathcal{A}$, define $L_{\mathcal{A}}(P, Q, R) = \{\ell \in \mathcal{A} : \ell \cap \{P, Q, R\} \neq \emptyset\}$, so that each line through at least one of $P, Q, R$ is counted once even if it contains two or three of them.
 
-**Theorem.** *Let $f(K)$ be the largest number of lines through at least one of three distinct vertices when every line has at most $K$ vertices. Then $f(K) = 2K+1$ for even $K \ge 4$, $f(K) = 2K$ for odd $K \ge 3$, and $f(2) = 3$.*
+**Theorem.** *Let $K \ge 2$ be an integer, and let $f(K) = \max |L_{\mathcal{A}}(P, Q, R)|$ be the largest number of pseudolines, each counted once, through at least one of three distinct vertices, over all finite arrangements $\mathcal{A}$ of at least three pseudolines in $\mathbb{RP}^2$ with no point on all of them, every two meeting in exactly one point and crossing transversely there, and at most $K$ distinct vertices on every pseudoline. Then $f(K) = 2K+1$ for even $K \ge 4$, $f(K) = 2K$ for odd $K \ge 3$, and $f(2) = 3$.*
 
 ---
 
 ## 1. Preliminaries, Spherical Lifting, and $K = 2$
 
-Let $\mathcal{A}$ be a finite arrangement of at least three pseudolines in $\mathbb{RP}^2$ such that every line $\ell \in \mathcal{A}$ contains at most $K$ distinct vertices, denoted $v(\ell) \le K$. For any vertex $X$ of $\mathcal{A}$, let $\deg(X) = |\{\ell \in \mathcal{A} : X \in \ell\}| \ge 2$.
+Let $\mathcal{A}$ be a finite arrangement of at least three distinct pseudolines in $\mathbb{RP}^2$ with no point lying on all lines of $\mathcal{A}$ and every two distinct lines intersecting in exactly one point and crossing transversely there, such that every line $\ell \in \mathcal{A}$ contains at most $K$ distinct vertices, denoted $v(\ell) \le K$. For any vertex $X$ of $\mathcal{A}$, let $\deg(X) = |\{\ell \in \mathcal{A} : X \in \ell\}| \ge 2$.
 
 ### Lemma 1.1 (Spherical lifting and basic degree bounds)
 1. Under the antipodal double cover $\pi : S^2 \to \mathbb{RP}^2$, the preimage $\tilde{\ell} = \pi^{-1}(\ell)$ of every pseudoline $\ell$ is a single antipodally invariant simple closed curve on $S^2$, and $S^2 \setminus \tilde{\ell}$ is the disjoint union of two antipodal open topological disks (hemispheres) $H$ and $-H$ with common boundary $\tilde{\ell}$.

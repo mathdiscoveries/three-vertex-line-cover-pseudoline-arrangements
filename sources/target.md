@@ -20,4 +20,4 @@ where the maximum is taken over all arrangements $\mathcal{A}$ with at most $K$ 
 
 ## Exact Claim
 
-Let f(K) be the largest number of lines through at least one of three distinct vertices when every line has at most K vertices. Then f(K) = 2K+1 for even K >= 4, f(K) = 2K for odd K >= 3, and f(2) = 3.
+Let K >= 2 be an integer, and let f(K) be the largest number of pseudolines, each counted once, through at least one of three distinct vertices, over all finite arrangements of at least three pseudolines in RP^2 with no point on all of them, every two meeting in exactly one point and crossing there, and at most K distinct vertices on every pseudoline. Then f(K) = 2K+1 for even K >= 4, f(K) = 2K for odd K >= 3, and f(2) = 3.
